@@ -54,7 +54,7 @@
         <h1>Inventory management and forecasting for growing businesses</h1>
         <p class="lede">Know what you have, what you use and when to reorder. I clean up your stock data, set reorder levels and build forecasts and reports from the systems you already use.</p>
         <div class="actions">
-          <a class="btn" href="mailto:omar@auditreport.co?subject=Free%20discovery%20call&amp;body=Business%20name%3A%0D%0AIndustry%3A%0D%0AHow%20you%20track%20stock%20today%3A%0D%0A">Request a free discovery call</a>
+          <a class="btn" href="#contact">Request a free discovery call</a>
           <a class="link" href="#sample">See a sample report</a>
         </div>
         <p class="where">Based in St. Kitts. Serving the Caribbean and the US.</p>
@@ -276,13 +276,37 @@
   </section>
 
   <section id="contact" class="contact">
-    <div class="wrap">
-      <h2>Let's look at your inventory</h2>
-      <p>Email your business name, your industry and how you track stock today. I reply within one business day to set up a free discovery call.</p>
-      <div class="actions">
-        <a class="btn light" href="mailto:omar@auditreport.co?subject=Free%20discovery%20call&amp;body=Business%20name%3A%0D%0AIndustry%3A%0D%0AHow%20you%20track%20stock%20today%3A%0D%0A">Request a free discovery call</a>
-        <button class="copy" type="button" data-copy="omar@auditreport.co" aria-live="polite">Copy email address</button>
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Let's look at your inventory</h2>
+        <p>Tell me a little about your business and how you track stock today. I reply within one business day to set up a free discovery call.</p>
+        <p class="alt">Prefer email? <a href="mailto:omar@auditreport.co?subject=Free%20discovery%20call">omar@auditreport.co</a> <button class="copy" type="button" data-copy="omar@auditreport.co" aria-live="polite">Copy</button></p>
       </div>
+      <form class="form" action="https://formsubmit.co/omar@auditreport.co" method="POST">
+        <input type="hidden" name="_subject" value="New discovery call request from auditreport.co">
+        <input type="hidden" name="_next" value="https://auditreport.co/thanks.html">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <div class="row2">
+          <label>Name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <div class="row2">
+          <label>Company<input type="text" name="company" autocomplete="organization"></label>
+          <label>Industry
+            <select name="industry">
+              <option>Retail or wholesale</option>
+              <option>Healthcare</option>
+              <option>Manufacturing</option>
+              <option>Warehousing and distribution</option>
+              <option>Other</option>
+            </select>
+          </label>
+        </div>
+        <label>How do you track stock today, and what is the biggest problem?<textarea name="message" rows="4" required placeholder="For example: QuickBooks, counts are always off, and we keep running out of fast movers."></textarea></label>
+        <button class="btn light" type="submit">Request a free discovery call</button>
+        <p class="form-note">Used only to reply to you. Never sold or added to a mailing list.</p>
+      </form>
     </div>
   </section>
 </main>
