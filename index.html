@@ -282,11 +282,9 @@
         <p>Tell me a little about your business and how you track stock today. I reply within one business day to set up a free discovery call.</p>
         <p class="alt">Prefer email? <a href="mailto:omar@auditreport.co?subject=Free%20discovery%20call">omar@auditreport.co</a> <button class="copy" type="button" data-copy="omar@auditreport.co" aria-live="polite">Copy</button></p>
       </div>
-      <form class="form" id="enquiry" action="https://formsubmit.co/omar@auditreport.co" method="POST">
+      <form class="form" id="enquiry" action="https://formspree.io/f/mdegqvok" method="POST">
         <input type="hidden" name="_subject" value="New discovery call request from auditreport.co">
-        <input type="hidden" name="_next" value="https://auditreport.co/thanks.html">
-        <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
         <div class="row2">
           <label>Name<input type="text" name="name" autocomplete="name" required></label>
           <label>Work email<input type="email" name="email" autocomplete="email" required></label>
@@ -354,7 +352,7 @@
       if (navigator.clipboard) { navigator.clipboard.writeText(t).then(done, function () { b.textContent = t; }); } else { b.textContent = t; }
     });
   });
-  // Contact form: send in the background; if the form service fails, fall back to email so no enquiry is lost
+  // Contact form: send via Formspree; if it fails, fall back to email so no enquiry is lost
   (function () {
     var f = document.getElementById('enquiry'); if (!f || !window.fetch) return;
     var box = document.getElementById('form-status');
@@ -362,15 +360,14 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = {}; new FormData(f).forEach(function (v, k) { d[k] = v; });
-      if (d._honey) { location.href = 'thanks.html'; return; }
+      if (d._gotcha) { location.href = 'thanks.html'; return; }
       btn.disabled = true; btn.textContent = 'Sending...'; box.hidden = true;
       var ctl = new AbortController(); var t = setTimeout(function () { ctl.abort(); }, 15000);
-      fetch('https://formsubmit.co/ajax/omar@auditreport.co', {
+      fetch('https://formspree.io/f/mdegqvok', {
         method: 'POST', signal: ctl.signal,
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: d._subject, _template: 'table', name: d.name, email: d.email, company: d.company, industry: d.industry, message: d.message })
-      }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-        .then(function (j) { if (String(j.success) !== 'true') throw 0; location.href = 'thanks.html'; })
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(f)
+      }).then(function (r) { if (!r.ok) throw r.status; location.href = 'thanks.html'; })
         .catch(function () {
           var body = 'Name: ' + d.name + '\nEmail: ' + d.email + '\nCompany: ' + (d.company || '') + '\nIndustry: ' + d.industry + '\n\n' + d.message;
           var href = 'mailto:omar@auditreport.co?subject=' + encodeURIComponent('Discovery call request') + '&body=' + encodeURIComponent(body);
