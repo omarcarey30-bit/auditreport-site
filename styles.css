@@ -236,3 +236,7 @@ footer .links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
 @media (max-width: 520px) { .form .row2 { grid-template-columns: 1fr; } }
 
 .form-note a { color: #DCE5EE; }
+
+.form-status { background: #FBF1DE; color: #3D2A00; border-radius: var(--radius); padding: 0.85rem 1rem; font-size: 0.95rem; }
+.form-status a { color: #174BA6; font-weight: 600; }
+.form .btn[disabled] { opacity: 0.7; cursor: wait; }

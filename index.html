@@ -224,7 +224,7 @@
       <p class="intro">Start small, see the result, then decide whether to go further. Every step has a fixed price agreed in advance.</p>
       <ol class="steps">
         <li><h3>Free discovery call</h3><p>Tell me how you track stock today and where it hurts. I tell you what is realistic and what it would take.</p></li>
-        <li><h3>Data check</h3><p>A short, paid review of your item list and sales history. You learn how clean your data is and what is fixable, and I can quote the next phase accurately instead of guessing.</p></li>
+        <li><h3>Data check, US$250</h3><p>A short review of your item list and sales history, with a one-page report on how clean your data is and what is fixable. You get a fixed quote for the next phase, and the US$250 is credited in full if you go ahead within 30 days.</p></li>
         <li><h3>Fixed-price first phase</h3><p>One slice of your catalog, for example three or four product families, cleaned, counted and set up with reorder levels. Usually about 4 weeks, with price, scope and delivery date agreed in writing first.</p></li>
         <li><h3>Monthly support, if you want it</h3><p>Report updates, more product families and forecasts that sharpen as your history grows.</p></li>
       </ol>
@@ -269,7 +269,7 @@
         </details>
         <details>
           <summary>What does it cost?</summary>
-          <p>Every step is fixed price, quoted in USD and agreed in writing before work starts. The data check comes first, so the quote for the main phase is based on your real data. Monthly support is optional.</p>
+          <p>The data check is US$250, credited in full toward the first phase if you go ahead within 30 days. Every later step is a fixed price in USD, based on your real data and agreed in writing before work starts. Monthly support is optional.</p>
         </details>
       </div>
     </div>
@@ -282,7 +282,7 @@
         <p>Tell me a little about your business and how you track stock today. I reply within one business day to set up a free discovery call.</p>
         <p class="alt">Prefer email? <a href="mailto:omar@auditreport.co?subject=Free%20discovery%20call">omar@auditreport.co</a> <button class="copy" type="button" data-copy="omar@auditreport.co" aria-live="polite">Copy</button></p>
       </div>
-      <form class="form" action="https://formsubmit.co/omar@auditreport.co" method="POST">
+      <form class="form" id="enquiry" action="https://formsubmit.co/omar@auditreport.co" method="POST">
         <input type="hidden" name="_subject" value="New discovery call request from auditreport.co">
         <input type="hidden" name="_next" value="https://auditreport.co/thanks.html">
         <input type="hidden" name="_template" value="table">
@@ -305,6 +305,7 @@
         </div>
         <label>How do you track stock today, and what is the biggest problem?<textarea name="message" rows="4" required placeholder="For example: QuickBooks, counts are always off, and we keep running out of fast movers."></textarea></label>
         <button class="btn light" type="submit">Request a free discovery call</button>
+        <div class="form-status" id="form-status" role="alert" hidden></div>
         <p class="form-note">Used only to reply to you. Never sold or added to a mailing list. <a href="privacy.html">Privacy policy</a></p>
       </form>
     </div>
@@ -353,6 +354,32 @@
       if (navigator.clipboard) { navigator.clipboard.writeText(t).then(done, function () { b.textContent = t; }); } else { b.textContent = t; }
     });
   });
+  // Contact form: send in the background; if the form service fails, fall back to email so no enquiry is lost
+  (function () {
+    var f = document.getElementById('enquiry'); if (!f || !window.fetch) return;
+    var box = document.getElementById('form-status');
+    var btn = f.querySelector('button[type="submit"]'), label = btn.textContent;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = {}; new FormData(f).forEach(function (v, k) { d[k] = v; });
+      if (d._honey) { location.href = 'thanks.html'; return; }
+      btn.disabled = true; btn.textContent = 'Sending...'; box.hidden = true;
+      var ctl = new AbortController(); var t = setTimeout(function () { ctl.abort(); }, 15000);
+      fetch('https://formsubmit.co/ajax/omar@auditreport.co', {
+        method: 'POST', signal: ctl.signal,
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ _subject: d._subject, _template: 'table', name: d.name, email: d.email, company: d.company, industry: d.industry, message: d.message })
+      }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (j) { if (String(j.success) !== 'true') throw 0; location.href = 'thanks.html'; })
+        .catch(function () {
+          var body = 'Name: ' + d.name + '\nEmail: ' + d.email + '\nCompany: ' + (d.company || '') + '\nIndustry: ' + d.industry + '\n\n' + d.message;
+          var href = 'mailto:omar@auditreport.co?subject=' + encodeURIComponent('Discovery call request') + '&body=' + encodeURIComponent(body);
+          box.innerHTML = '<strong>The form service did not respond, so your message was not sent.</strong> Your details are still here. <a href="' + href + '">Send it by email instead</a>, or try again in a few minutes.';
+          box.hidden = false;
+        })
+        .finally(function () { clearTimeout(t); btn.disabled = false; btn.textContent = label; });
+    });
+  })();
   // Header border on scroll
   var hd = document.querySelector('header.site');
   var onS = function () { hd.classList.toggle('scrolled', window.scrollY > 8); };
