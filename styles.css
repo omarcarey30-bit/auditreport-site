@@ -1,3 +1,7 @@
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("plex-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("plex-500.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("plex-600.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("plex-700.woff2") format("woff2"); }
 :root {
   --navy: #0F2238;
   --text: #1B2A3A;
@@ -229,3 +233,5 @@ footer .links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
 .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
 @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: 2rem; } }
 @media (max-width: 520px) { .form .row2 { grid-template-columns: 1fr; } }
+
+.form-note a { color: #DCE5EE; }
