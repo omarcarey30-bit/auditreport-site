@@ -17,8 +17,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2238'/%3E%3Cpath d='M9 23V9h7a4.5 4.5 0 0 1 0 9H9' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="plex-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="plex-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4">
-<script>document.documentElement.className += ' js';</script>
+<link rel="stylesheet" href="styles.css?v=5">
+<script>document.documentElement.className += ' js' + (window.HTMLDialogElement ? ' panels' : '');</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,14 +40,17 @@
 <header class="site">
   <div class="wrap">
     <a class="mark" href="index.html">audit<span>report</span>.co</a>
-    <nav aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#industries">Industries</a>
-      <a href="#sample">Sample report</a>
-      <a href="#how">How it works</a>
-      <a href="#about">About</a>
-      <a href="#faq">FAQ</a>
+    <nav class="has-menu" aria-label="Main">
+      <div class="nav-links" id="nav-links">
+        <a href="#services">Services</a>
+        <a href="#industries" aria-haspopup="dialog">Industries</a>
+        <a href="#sample" aria-haspopup="dialog">Sample report</a>
+        <a href="#how" aria-haspopup="dialog">How it works</a>
+        <a href="#about" aria-haspopup="dialog">About</a>
+        <a href="#faq" aria-haspopup="dialog">FAQ</a>
+      </div>
       <a class="btn small" href="#contact">Contact</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     </nav>
   </div>
 </header>
@@ -115,9 +118,69 @@
     </div>
   </section>
 
-  <section id="industries" class="tint">
+  <section id="explore" class="tint">
     <div class="wrap">
-      <h2>Industries</h2>
+      <h2>Find out more</h2>
+      <p class="intro">Pick a topic. Each one opens over this page, so you can read it and come straight back.</p>
+      <ul class="tiles">
+        <li><a class="tile" href="#industries" aria-haspopup="dialog">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V12l8-5v20M13 27V15l8-4v16M21 27h6V14l-6 3"/><path d="M3 27h26"/></svg>
+          <b>Industries</b><span>Retail, healthcare, manufacturing and warehousing.</span><i class="go" aria-hidden="true">Open</i></a></li>
+        <li><a class="tile" href="#sample" aria-haspopup="dialog">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h12l5 5v19H8z"/><path d="M20 4v5h5M12 22v-4M16 22v-7M20 22v-3"/></svg>
+          <b>Sample report</b><span>See what a weekly stock report looks like.</span><i class="go" aria-hidden="true">Open</i></a></li>
+        <li><a class="tile" href="#how" aria-haspopup="dialog">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="9" r="3"/><circle cx="16" cy="16" r="3"/><circle cx="25" cy="23" r="3"/><path d="M9.5 11l4 3M18.5 18l4 3"/></svg>
+          <b>How it works</b><span>Four steps with fixed prices, starting with a free call.</span><i class="go" aria-hidden="true">Open</i></a></li>
+        <li><a class="tile" href="#about" aria-haspopup="dialog">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="5"/><path d="M6 27c1-6 5-9 10-9s9 3 10 9"/></svg>
+          <b>About</b><span>Who I am and the experience behind this work.</span><i class="go" aria-hidden="true">Open</i></a></li>
+        <li><a class="tile" href="#faq" aria-haspopup="dialog">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M12.5 12.5a3.6 3.6 0 1 1 5 3.3c-1 .5-1.5 1.2-1.5 2.4M16 22.5v.5"/></svg>
+          <b>FAQ</b><span>Systems, data, cost and what happens to your data.</span><i class="go" aria-hidden="true">Open</i></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Let's look at your inventory</h2>
+        <p>Tell me a little about your business and how you track stock today. I reply within one business day to set up a free discovery call.</p>
+        <p class="alt">Prefer email? <a href="mailto:omar@auditreport.co?subject=Free%20discovery%20call">omar@auditreport.co</a> <button class="copy" type="button" data-copy="omar@auditreport.co" aria-live="polite">Copy</button></p>
+      </div>
+      <form class="form" id="enquiry" action="https://formspree.io/f/mdegqvok" method="POST">
+        <input type="hidden" name="_subject" value="New discovery call request from auditreport.co">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <div class="row2">
+          <label>Name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <div class="row2">
+          <label>Company<input type="text" name="company" autocomplete="organization"></label>
+          <label>Industry
+            <select name="industry">
+              <option>Retail or wholesale</option>
+              <option>Healthcare</option>
+              <option>Manufacturing</option>
+              <option>Warehousing and distribution</option>
+              <option>Other</option>
+            </select>
+          </label>
+        </div>
+        <label>How do you track stock today, and what is the biggest problem?<textarea name="message" rows="4" required placeholder="For example: QuickBooks, counts are always off, and we keep running out of fast movers."></textarea></label>
+        <button class="btn light" type="submit">Request a free discovery call</button>
+        <div class="form-status" id="form-status" role="alert" hidden></div>
+        <p class="form-note">Used only to reply to you. Never sold or added to a mailing list. <a href="privacy.html">Privacy policy</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<dialog class="drawer" id="industries" aria-labelledby="industries-title">
+  <div class="drawer-head"><h2 id="industries-title">Industries</h2><button type="button" class="drawer-close" aria-label="Close panel"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Close</span></button></div>
+  <div class="drawer-body">
+
       <p class="intro">The principle is the same everywhere: know what you have, how fast you use it and when to reorder. The details change by industry.</p>
 
       <div class="tabs" role="tablist" aria-label="Industries">
@@ -175,13 +238,15 @@
           <li>Expiry dates and oldest-stock-first rotation</li>
         </ul>
       </div>
-    </div>
-  </section>
+      <p class="drawer-cta"><a class="btn" href="#contact">Request a free discovery call</a></p>
+  </div>
+</dialog>
 
-  <section id="sample">
-    <div class="wrap split stack">
+<dialog class="drawer wide" id="sample" aria-labelledby="sample-title">
+  <div class="drawer-head"><h2 id="sample-title">Sample report</h2><button type="button" class="drawer-close" aria-label="Close panel"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Close</span></button></div>
+  <div class="drawer-body">
+      <div class="split stack">
       <div>
-        <h2>What you get</h2>
         <p class="intro" style="margin-bottom:0">A weekly report that tells you what to do with each item and how much money is involved, not just how many you have.</p>
         <ul class="deliver">
           <li>A clean, complete item list</li>
@@ -208,8 +273,7 @@
         </div>
         <ol class="recs" id="recs"><li><span class="chip out">Now</span><div><b>Order oil filters now</b><p>Out of stock, and it sells 42 a week. Order 210, enough for 5 weeks of sales.</p></div></li><li><span class="chip reorder">This week</span><div><b>Order engine oil this week</b><p>1.4 weeks of stock left, but a normal order takes 3 weeks to arrive, so it may run out first. Order 127 and ask the supplier if delivery can be faster.</p></div></li><li><span class="chip reorder">This week</span><div><b>Order brake pads this week</b><p>1.7 weeks of stock left, but a normal order takes 3 weeks to arrive, so it may run out first. Order 40 and ask the supplier if delivery can be faster.</p></div></li><li><span class="chip over">Hold</span><div><b>Pause purchases of alternators</b><p>14 on hand covers 28.0 weeks of sales, with $1,330 tied up. Buy none until stock runs down.</p></div></li><li><span class="chip over">Review</span><div><b>Review mirror covers for clearance or supplier return</b><p>No sales in 6 months, and 40 on hand ties up $1,720 at cost. Ask the supplier to take them back, or sell them at a reduced price.</p></div></li><li><span class="chip ok">No action</span><div><b>No purchase needed for wiper blades</b><p>6.0 weeks of stock left, more than the 5 weeks needed. Check again next week.</p></div></li></ol>
 
-        <details class="fold" id="detail-fold">
-        <summary>Show product detail (6 products)</summary>
+        
         <div class="lvl">
           <h4>3. Product detail</h4>
           <p>Two columns answer different questions. Replenishment urgency says how soon to act. Suggested purchase says how many units to buy. A product can be urgent, or need no purchase at all.</p>
@@ -230,14 +294,17 @@
           <p><b>All figures are illustrative.</b> Your report uses your own products, sales and lead times. Assumptions used here:</p>
           <ul id="assume"><li>Supplier lead time is 3 weeks, plus a 2-week safety buffer, so each purchase aims to cover 5 weeks of sales.</li><li>Suggested purchase = 5 weeks of sales minus units on hand, never below zero.</li><li>No purchase orders are on the way and nothing is on backorder.</li><li>Average weekly sales stay the same.</li><li>Stock counts as too much when it covers more than 13 weeks of sales, or the product has not sold.</li><li>Values are at cost.</li></ul>
         </div>
-        </details>
+        
       </div>
-    </div>
-  </section>
+      </div>
+      <p class="drawer-cta"><a class="btn" href="#contact">Request a free discovery call</a></p>
+  </div>
+</dialog>
 
-  <section id="how" class="tint">
-    <div class="wrap">
-      <h2>How it works</h2>
+<dialog class="drawer" id="how" aria-labelledby="how-title">
+  <div class="drawer-head"><h2 id="how-title">How it works</h2><button type="button" class="drawer-close" aria-label="Close panel"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Close</span></button></div>
+  <div class="drawer-body">
+
       <p class="intro">Start small, see the result, then decide whether to go further. Every step has a fixed price agreed in advance.</p>
       <ol class="steps">
         <li><h3>Free discovery call</h3><p>Tell me how you track stock today and where it hurts. I tell you what is realistic and what it would take.</p></li>
@@ -251,10 +318,9 @@
         <div class="example-main">
           <h3>Example data check result</h3>
           <p class="ex-tag">Fictional example, not a real business</p>
-          <details class="fold">
-          <summary>Show example result</summary>
+          
           <table class="dc" id="dc"><caption>1,250 product records. Each record is counted in one issue category only.</caption><thead><tr><th>Issue found</th><th class="num">Records</th><th class="num">Share of total</th></tr></thead><tbody><tr><td>Missing product costs</td><td class="num">85</td><td class="num">6.8%</td></tr><tr><td>Missing product categories</td><td class="num">46</td><td class="num">3.7%</td></tr><tr><td>Potential duplicate items</td><td class="num">31</td><td class="num">2.5%</td></tr><tr><td>Negative stock balances</td><td class="num">18</td><td class="num">1.4%</td></tr></tbody><tfoot><tr><th>Records needing attention</th><td class="num">180</td><td class="num">14.4%</td></tr></tfoot></table>
-          </details>
+          
         </div>
         <div class="example-side">
           <h3>What the US$250 data check gives you</h3>
@@ -271,34 +337,38 @@
       <div class="support" id="monthly-support">
         <h3>Your inventory planning team, without the full-time hire.</h3>
         <p>Optional ongoing support, offered after the data check and first phase. Each service is scoped on its own and agreed in writing before it starts. Take one, several or none.</p>
-        <details class="fold">
-        <summary>Show what it covers</summary>
+        
         <ul class="caps">
           <li><b>Demand forecasting</b>Forecasts refreshed from your latest sales or usage history.</li>
           <li><b>Purchase recommendations</b>What to order, how much and when, with supplier lead times built in.</li>
           <li><b>Inventory risk monitoring</b>Early warning on products likely to run out and stock that has stopped moving.</li>
           <li><b>Management reporting</b>The few numbers that matter, in a report your team and owners can read.</li>
         </ul>
-        </details>
+        
       </div>
-    </div>
-  </section>
+      <p class="drawer-cta"><a class="btn" href="#contact">Request a free discovery call</a></p>
+  </div>
+</dialog>
 
-  <section id="about">
-    <div class="wrap about">
+<dialog class="drawer" id="about" aria-labelledby="about-title">
+  <div class="drawer-head"><h2 id="about-title">About</h2><button type="button" class="drawer-close" aria-label="Close panel"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Close</span></button></div>
+  <div class="drawer-body">
+      <div class="about">
       <img src="omar-martin.jpg" width="400" height="400" alt="Omar Martin" loading="lazy">
       <div>
-        <h2>About</h2>
         <p>I'm Omar Martin. I have over 10 years of experience in beverage distribution, including warehouse management, demand forecasting, purchasing and delivery operations. My work has covered forecasting monthly orders, planning container shipments, managing stock and planning delivery routes.</p>
         <p>I designed and built the Python and Excel tools behind that work myself. My automations save up to 15 hours a week of manual reporting, and stockouts dropped significantly once my forecast went live.</p>
         <p>I bring the same tools and habits to your business, sized to fit it. AI speeds up the build, and I check every number before it reaches you.</p>
       </div>
-    </div>
-  </section>
+      </div>
+      <p class="drawer-cta"><a class="btn" href="#contact">Request a free discovery call</a></p>
+  </div>
+</dialog>
 
-  <section id="faq" class="tint">
-    <div class="wrap">
-      <h2>Frequently asked questions</h2>
+<dialog class="drawer" id="faq" aria-labelledby="faq-title">
+  <div class="drawer-head"><h2 id="faq-title">Frequently asked questions</h2><button type="button" class="drawer-close" aria-label="Close panel"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Close</span></button></div>
+  <div class="drawer-body">
+
       <div class="faq">
         <details>
           <summary>What systems do you work with?</summary>
@@ -325,43 +395,9 @@
           <p>The data check is US$250, credited in full toward the first phase if you go ahead within 30 days. Every later step is a fixed price in USD, based on your real data and agreed in writing before work starts. Monthly support is optional.</p>
         </details>
       </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="wrap contact-grid">
-      <div>
-        <h2>Let's look at your inventory</h2>
-        <p>Tell me a little about your business and how you track stock today. I reply within one business day to set up a free discovery call.</p>
-        <p class="alt">Prefer email? <a href="mailto:omar@auditreport.co?subject=Free%20discovery%20call">omar@auditreport.co</a> <button class="copy" type="button" data-copy="omar@auditreport.co" aria-live="polite">Copy</button></p>
-      </div>
-      <form class="form" id="enquiry" action="https://formspree.io/f/mdegqvok" method="POST">
-        <input type="hidden" name="_subject" value="New discovery call request from auditreport.co">
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-        <div class="row2">
-          <label>Name<input type="text" name="name" autocomplete="name" required></label>
-          <label>Work email<input type="email" name="email" autocomplete="email" required></label>
-        </div>
-        <div class="row2">
-          <label>Company<input type="text" name="company" autocomplete="organization"></label>
-          <label>Industry
-            <select name="industry">
-              <option>Retail or wholesale</option>
-              <option>Healthcare</option>
-              <option>Manufacturing</option>
-              <option>Warehousing and distribution</option>
-              <option>Other</option>
-            </select>
-          </label>
-        </div>
-        <label>How do you track stock today, and what is the biggest problem?<textarea name="message" rows="4" required placeholder="For example: QuickBooks, counts are always off, and we keep running out of fast movers."></textarea></label>
-        <button class="btn light" type="submit">Request a free discovery call</button>
-        <div class="form-status" id="form-status" role="alert" hidden></div>
-        <p class="form-note">Used only to reply to you. Never sold or added to a mailing list. <a href="privacy.html">Privacy policy</a></p>
-      </form>
-    </div>
-  </section>
-</main>
+      <p class="drawer-cta"><a class="btn" href="#contact">Request a free discovery call</a></p>
+  </div>
+</dialog>
 
 <footer>
   <div class="wrap">
@@ -541,24 +577,73 @@
   var hd = document.querySelector('header.site');
   var onS = function () { hd.classList.toggle('scrolled', window.scrollY > 8); };
   window.addEventListener('scroll', onS, { passive: true }); onS();
-  // Folds: open on wider screens, closed on phones; links into a fold open it first
+  // Panels: links to #id open the matching slide-over; Back, Esc, Close and backdrop close it
   (function () {
-    var folds = document.querySelectorAll('.fold'), mq = window.matchMedia('(min-width: 861px)');
-    var sync = function () { if (mq.matches) folds.forEach(function (d) { d.open = true; }); };
-    sync(); mq.addEventListener && mq.addEventListener('change', sync);
-    var openTo = function (id) {
-      var t = id && document.getElementById(id); if (!t) return;
-      t.querySelectorAll('.fold').forEach(function (d) { d.open = true; });
+    var root = document.documentElement, drawers = Array.prototype.slice.call(document.querySelectorAll('dialog.drawer'));
+    var byId = function (id) { return id ? document.getElementById(id) : null; };
+    var openOne = function () { return document.querySelector('dialog.drawer[open]'); };
+    var drawerOf = function (el) { return el && root.classList.contains('panels') ? (el.matches('dialog.drawer') ? el : el.closest('dialog.drawer')) : null; };
+    var hashId = function () { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
+    var to = function (el, d) { if (el !== d) el.scrollIntoView(); };
+    var open = function (d) {
+      d.showModal(); root.classList.add('lock');
+      d.querySelector('.drawer-body').scrollTop = 0;
     };
-    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-      a.addEventListener('click', function () { openTo(a.getAttribute('href').slice(1)); });
+    var closeNow = function (d) { d.skipClose = true; d.close(); };
+    var requestClose = function (d) {
+      if (history.state && history.state.panel) history.back(); else d.close();
+    };
+    function sync() {
+      var el = byId(hashId()), d = drawerOf(el), cur = openOne();
+      if (cur && cur !== d) closeNow(cur);
+      if (d) { if (!d.open) open(d); to(el, d); }
+    }
+    drawers.forEach(function (d) {
+      d.addEventListener('close', function () {
+        if (!openOne()) root.classList.remove('lock');
+        if (d.skipClose) { d.skipClose = false; return; }
+        if (openOne()) return;
+        if (history.state && history.state.panel === d.id) history.back();
+        else if (drawerOf(byId(hashId())) === d) history.replaceState(null, '', location.pathname + location.search);
+      });
+      d.addEventListener('click', function (e) { if (e.target === d) requestClose(d); });
+      d.querySelector('.drawer-close').addEventListener('click', function () { requestClose(d); });
     });
-    openTo(location.hash.slice(1));
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      var id = a.getAttribute('href').slice(1), el = byId(id);
+      if (!el) return;
+      var d = drawerOf(el), cur = openOne();
+      if (d) {
+        e.preventDefault();
+        if (cur === d) { to(el, d); return; }
+        if (cur) closeNow(cur);
+        history.pushState({ panel: d.id }, '', '#' + id);
+        open(d); to(el, d);
+      } else if (cur) {
+        e.preventDefault();
+        closeNow(cur);
+        history.replaceState(null, '', '#' + id);
+        el.scrollIntoView();
+      }
+    });
+    window.addEventListener('popstate', sync);
+    if (location.hash) sync();
+  })();
+  // Header menu on phones
+  (function () {
+    var b = document.querySelector('.menu-btn'), nav = document.getElementById('nav-links');
+    if (!b || !nav) return;
+    var set = function (on) { nav.classList.toggle('open', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.textContent = on ? 'Close' : 'Menu'; };
+    b.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); b.focus(); } });
   })();
   // Reveal on scroll, once
   (function () {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var sel = 'main section h2, main section .intro, .stats dl > div, .grid4 > *, .tabs, .split > *, .steps > li, .example, .support, .about > *, .faq, .contact-grid > *';
+    var sel = 'main section h2, main section .intro, .stats dl > div, .grid4 > *, .tiles > *, .contact-grid > *';
     var els = document.querySelectorAll(sel);
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -566,7 +651,7 @@
     els.forEach(function (el) {
       if (el.getBoundingClientRect().top < window.innerHeight) return;
       var sib = el.parentNode.children, i = Array.prototype.indexOf.call(sib, el);
-      if (sib.length > 1 && /grid4|steps|stats/.test(el.parentNode.className + ' ' + el.parentNode.parentNode.className)) el.style.transitionDelay = Math.min(i, 3) * 70 + 'ms';
+      if (sib.length > 1 && /grid4|tiles|stats/.test(el.parentNode.className + ' ' + el.parentNode.parentNode.className)) el.style.transitionDelay = Math.min(i, 3) * 70 + 'ms';
       el.classList.add('rv'); io.observe(el);
     });
   })();
