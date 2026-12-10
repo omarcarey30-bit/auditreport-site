@@ -61,11 +61,10 @@
 
       <div class="panel" aria-label="Preview of a weekly stock report">
         <div class="panel-head"><h3>Weekly stock report</h3><small>Sample, illustrative data</small></div>
-        <ul class="summary" id="hero-summary"></ul>
-        <p class="impact" id="hero-impact"></p>
-        <ul class="mini" id="hero-mini"></ul>
+        <ul class="summary" id="hero-summary"><li><b class="s-out">1</b><span>product is already out of stock</span></li><li><b class="s-re">2</b><span>more products are at risk of running out</span></li><li><b class="s-over">$3,050</b><span>of stock value flagged for review</span></li></ul>
+        <p class="impact" id="hero-impact">Products that run out cost sales. Slow stock ties up cash. The flagged value is what the stock cost you, not cash you are guaranteed to get back.</p>
+        <ul class="mini" id="hero-mini"><li><span>Oil filter, common sedan<small>0 on hand, sells 42 a week</small></span><span class="chip out">Order 210</span></li><li><span>Engine oil 5W-30, 5 qt<small>1.4 weeks left</small></span><span class="chip reorder">Order 127</span></li><li><span>Chrome mirror covers<small>No sales in 6 months, $1,720 at cost</small></span><span class="chip over">Review</span></li></ul>
         <p class="panel-link"><a class="link" href="#sample">See the full sample report</a></p>
-        <noscript><p class="impact">The sample report needs JavaScript to display. Email omar@auditreport.co and I will send it to you.</p></noscript>
       </div>
     </div>
   </div>
@@ -73,7 +72,7 @@
   <div class="stats" aria-label="Experience">
     <div class="wrap">
       <dl>
-        <div><dt>10 years</dt><dd>running warehouse and distribution operations</dd></div>
+        <div><dt>10+ years</dt><dd>in beverage distribution: warehouse management, demand forecasting, purchasing and delivery operations</dd></div>
         <div><dt>Up to 15 hrs</dt><dd>a week of manual reporting saved by my automations</dd></div>
         <div><dt>Monthly</dt><dd>forecasts, purchase orders and container plans I run today</dd></div>
         <div><dt>4 weeks</dt><dd>typical first phase, at a fixed price</dd></div>
@@ -161,7 +160,7 @@
       <div class="tabpanel" role="tabpanel" id="p-wh" aria-labelledby="t-wh" hidden>
         <div>
           <h3>Warehousing and distribution</h3>
-          <p>This is where I have spent the last 10 years: forecasting monthly orders, planning shipments and keeping counts accurate.</p>
+          <p>This is where my experience is: over 10 years in beverage distribution, forecasting monthly orders, planning shipments and keeping counts accurate.</p>
         </div>
         <ul class="checks">
           <li>Cycle counts and count accuracy tracking</li>
@@ -195,13 +194,13 @@
         <div class="lvl">
           <h4>1. Summary: what needs attention</h4>
         </div>
-        <ul class="summary" id="sum"></ul>
-        <p class="impact" id="sum-impact"></p>
+        <ul class="summary" id="sum"><li><b class="s-out">1</b><span>product is already out of stock</span></li><li><b class="s-re">2</b><span>more products are at risk of running out</span></li><li><b class="s-over">$3,050</b><span>of stock value flagged for review</span></li></ul>
+        <p class="impact" id="sum-impact">Running out means customers buy elsewhere. The $3,050 sits in alternators and mirror covers, which are selling slowly or not at all. Selling, returning or simply not rebuying them may free some of it. The flagged value is what the stock cost you, not cash you are guaranteed to get back.</p>
 
         <div class="lvl">
           <h4>2. What to do, in order of priority</h4>
         </div>
-        <ol class="recs" id="recs"></ol>
+        <ol class="recs" id="recs"><li><span class="chip out">Now</span><div><b>Order oil filters now</b><p>Out of stock, and it sells 42 a week. Order 210, enough for 5 weeks of sales.</p></div></li><li><span class="chip reorder">This week</span><div><b>Order engine oil this week</b><p>1.4 weeks of stock left, but a normal order takes 3 weeks to arrive, so it may run out first. Order 127 and ask the supplier if delivery can be faster.</p></div></li><li><span class="chip reorder">This week</span><div><b>Order brake pads this week</b><p>1.7 weeks of stock left, but a normal order takes 3 weeks to arrive, so it may run out first. Order 40 and ask the supplier if delivery can be faster.</p></div></li><li><span class="chip over">Hold</span><div><b>Pause purchases of alternators</b><p>14 on hand covers 28.0 weeks of sales, with $1,330 tied up. Buy none until stock runs down.</p></div></li><li><span class="chip over">Review</span><div><b>Review mirror covers for clearance or supplier return</b><p>No sales in 6 months, and 40 on hand ties up $1,720 at cost. Ask the supplier to take them back, or sell them at a reduced price.</p></div></li><li><span class="chip ok">No action</span><div><b>No purchase needed for wiper blades</b><p>6.0 weeks of stock left, more than the 5 weeks needed. Check again next week.</p></div></li></ol>
 
         <div class="lvl">
           <h4>3. Product detail</h4>
@@ -217,11 +216,11 @@
           <thead>
             <tr role="row"><th role="columnheader">Product</th><th role="columnheader" class="num">Sold per week</th><th role="columnheader" class="num">On hand (units)</th><th role="columnheader" class="num">Weeks of stock left</th><th role="columnheader" class="num">Stock value at cost</th><th role="columnheader">Replenishment urgency</th><th role="columnheader" class="num">Suggested purchase (units)</th><th role="columnheader">What to do</th></tr>
           </thead>
-          <tbody id="rows"></tbody>
+          <tbody id="rows"><tr role="row" data-buy="true" data-st="out"><td role="cell" class="item">Oil filter, common sedan</td><td role="cell" class="num" data-label="Sold per week">42</td><td role="cell" class="num" data-label="On hand (units)">0</td><td role="cell" class="num" data-label="Weeks of stock left">0.0</td><td role="cell" class="num" data-label="Stock value at cost">$0</td><td role="cell" data-label="Replenishment urgency"><span class="chip out">Urgent: out of stock</span></td><td role="cell" class="num" data-label="Suggested purchase (units)">210</td><td role="cell" class="act" data-label="What to do">Order now</td></tr><tr role="row" data-buy="true" data-st="low"><td role="cell" class="item">Engine oil 5W-30, 5 qt</td><td role="cell" class="num" data-label="Sold per week">35</td><td role="cell" class="num" data-label="On hand (units)">48</td><td role="cell" class="num" data-label="Weeks of stock left">1.4</td><td role="cell" class="num" data-label="Stock value at cost">$1,152</td><td role="cell" data-label="Replenishment urgency"><span class="chip reorder">High: may run out before delivery</span></td><td role="cell" class="num" data-label="Suggested purchase (units)">127</td><td role="cell" class="act" data-label="What to do">Order this week</td></tr><tr role="row" data-buy="true" data-st="low"><td role="cell" class="item">Brake pads, front, compact car</td><td role="cell" class="num" data-label="Sold per week">12</td><td role="cell" class="num" data-label="On hand (units)">20</td><td role="cell" class="num" data-label="Weeks of stock left">1.7</td><td role="cell" class="num" data-label="Stock value at cost">$440</td><td role="cell" data-label="Replenishment urgency"><span class="chip reorder">High: may run out before delivery</span></td><td role="cell" class="num" data-label="Suggested purchase (units)">40</td><td role="cell" class="act" data-label="What to do">Order this week</td></tr><tr role="row" data-buy="false" data-st="ok"><td role="cell" class="item">Wiper blades, 22 in</td><td role="cell" class="num" data-label="Sold per week">9</td><td role="cell" class="num" data-label="On hand (units)">54</td><td role="cell" class="num" data-label="Weeks of stock left">6.0</td><td role="cell" class="num" data-label="Stock value at cost">$378</td><td role="cell" data-label="Replenishment urgency"><span class="chip ok">None: well covered</span></td><td role="cell" class="num" data-label="Suggested purchase (units)">0</td><td role="cell" class="act" data-label="What to do">No purchase needed</td></tr><tr role="row" data-buy="false" data-st="excess"><td role="cell" class="item">Alternator, older model</td><td role="cell" class="num" data-label="Sold per week">0.5</td><td role="cell" class="num" data-label="On hand (units)">14</td><td role="cell" class="num" data-label="Weeks of stock left">28.0</td><td role="cell" class="num" data-label="Stock value at cost">$1,330</td><td role="cell" data-label="Replenishment urgency"><span class="chip over">None: overstocked</span></td><td role="cell" class="num" data-label="Suggested purchase (units)">0</td><td role="cell" class="act" data-label="What to do">Pause purchases</td></tr><tr role="row" data-buy="false" data-st="excess"><td role="cell" class="item">Chrome mirror covers<small>No sales in 6 months</small></td><td role="cell" class="num" data-label="Sold per week">0</td><td role="cell" class="num" data-label="On hand (units)">40</td><td role="cell" class="num" data-label="Weeks of stock left">n/a (no sales)</td><td role="cell" class="num" data-label="Stock value at cost">$1,720</td><td role="cell" data-label="Replenishment urgency"><span class="chip over">None: no recent sales</span></td><td role="cell" class="num" data-label="Suggested purchase (units)">0</td><td role="cell" class="act" data-label="What to do">Review for clearance or return</td></tr></tbody>
         </table>
         <div class="note">
           <p><b>All figures are illustrative.</b> Your report uses your own products, sales and lead times. Assumptions used here:</p>
-          <ul id="assume"></ul>
+          <ul id="assume"><li>Supplier lead time is 3 weeks, plus a 2-week safety buffer, so each purchase aims to cover 5 weeks of sales.</li><li>Suggested purchase = 5 weeks of sales minus units on hand, never below zero.</li><li>No purchase orders are on the way and nothing is on backorder.</li><li>Average weekly sales stay the same.</li><li>Stock counts as too much when it covers more than 13 weeks of sales, or the product has not sold.</li><li>Values are at cost.</li></ul>
         </div>
       </div>
     </div>
@@ -242,7 +241,7 @@
         <div class="example-main">
           <h3>Example data check result</h3>
           <p class="ex-tag">Fictional example, not a real business</p>
-          <table class="dc" id="dc"></table>
+          <table class="dc" id="dc"><caption>1,250 product records. Each record is counted in one issue category only.</caption><thead><tr><th>Issue found</th><th class="num">Records</th><th class="num">Share of total</th></tr></thead><tbody><tr><td>Missing product costs</td><td class="num">85</td><td class="num">6.8%</td></tr><tr><td>Missing product categories</td><td class="num">46</td><td class="num">3.7%</td></tr><tr><td>Potential duplicate items</td><td class="num">31</td><td class="num">2.5%</td></tr><tr><td>Negative stock balances</td><td class="num">18</td><td class="num">1.4%</td></tr></tbody><tfoot><tr><th>Records needing attention</th><td class="num">180</td><td class="num">14.4%</td></tr></tfoot></table>
         </div>
         <div class="example-side">
           <h3>What the US$250 data check gives you</h3>
@@ -274,7 +273,7 @@
       <img src="omar-martin.jpg" width="400" height="400" alt="Omar Martin">
       <div>
         <h2>About</h2>
-        <p>I'm Omar Martin. For 10 years I have run warehouse and distribution operations for a beverage distributor: forecasting monthly orders, planning container shipments, managing stock and planning delivery routes.</p>
+        <p>I'm Omar Martin. I have over 10 years of experience in beverage distribution, including warehouse management, demand forecasting, purchasing and delivery operations. My work has covered forecasting monthly orders, planning container shipments, managing stock and planning delivery routes.</p>
         <p>I designed and built the Python and Excel tools behind that work myself. My automations save up to 15 hours a week of manual reporting, and stockouts dropped significantly once my forecast went live.</p>
         <p>I bring the same tools and habits to your business, sized to fit it. AI speeds up the build, and I check every number before it reaches you.</p>
       </div>
@@ -373,7 +372,8 @@
       if (j > -1) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
     });
   });
-  // Sample data: every figure in the sample report and homepage preview is computed from this
+  // Sample data: every figure in the sample report and homepage preview is computed from this.
+  // The HTML also holds a pre-rendered copy for search engines and no-JS visitors: if you edit the data, regenerate it.
   (function () {
     var D = {
       lead: 3, buffer: 2, excessWeeks: 13,
