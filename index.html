@@ -14,7 +14,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2238'/%3E%3Cpath d='M9 23V9h7a4.5 4.5 0 0 1 0 9H9' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="plex-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="plex-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
+<script>document.documentElement.className += ' js';</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -202,6 +203,8 @@
         </div>
         <ol class="recs" id="recs"><li><span class="chip out">Now</span><div><b>Order oil filters now</b><p>Out of stock, and it sells 42 a week. Order 210, enough for 5 weeks of sales.</p></div></li><li><span class="chip reorder">This week</span><div><b>Order engine oil this week</b><p>1.4 weeks of stock left, but a normal order takes 3 weeks to arrive, so it may run out first. Order 127 and ask the supplier if delivery can be faster.</p></div></li><li><span class="chip reorder">This week</span><div><b>Order brake pads this week</b><p>1.7 weeks of stock left, but a normal order takes 3 weeks to arrive, so it may run out first. Order 40 and ask the supplier if delivery can be faster.</p></div></li><li><span class="chip over">Hold</span><div><b>Pause purchases of alternators</b><p>14 on hand covers 28.0 weeks of sales, with $1,330 tied up. Buy none until stock runs down.</p></div></li><li><span class="chip over">Review</span><div><b>Review mirror covers for clearance or supplier return</b><p>No sales in 6 months, and 40 on hand ties up $1,720 at cost. Ask the supplier to take them back, or sell them at a reduced price.</p></div></li><li><span class="chip ok">No action</span><div><b>No purchase needed for wiper blades</b><p>6.0 weeks of stock left, more than the 5 weeks needed. Check again next week.</p></div></li></ol>
 
+        <details class="fold" id="detail-fold">
+        <summary>Show product detail (6 products)</summary>
         <div class="lvl">
           <h4>3. Product detail</h4>
           <p>Two columns answer different questions. Replenishment urgency says how soon to act. Suggested purchase says how many units to buy. A product can be urgent, or need no purchase at all.</p>
@@ -222,6 +225,7 @@
           <p><b>All figures are illustrative.</b> Your report uses your own products, sales and lead times. Assumptions used here:</p>
           <ul id="assume"><li>Supplier lead time is 3 weeks, plus a 2-week safety buffer, so each purchase aims to cover 5 weeks of sales.</li><li>Suggested purchase = 5 weeks of sales minus units on hand, never below zero.</li><li>No purchase orders are on the way and nothing is on backorder.</li><li>Average weekly sales stay the same.</li><li>Stock counts as too much when it covers more than 13 weeks of sales, or the product has not sold.</li><li>Values are at cost.</li></ul>
         </div>
+        </details>
       </div>
     </div>
   </section>
@@ -241,7 +245,10 @@
         <div class="example-main">
           <h3>Example data check result</h3>
           <p class="ex-tag">Fictional example, not a real business</p>
+          <details class="fold">
+          <summary>Show example result</summary>
           <table class="dc" id="dc"><caption>1,250 product records. Each record is counted in one issue category only.</caption><thead><tr><th>Issue found</th><th class="num">Records</th><th class="num">Share of total</th></tr></thead><tbody><tr><td>Missing product costs</td><td class="num">85</td><td class="num">6.8%</td></tr><tr><td>Missing product categories</td><td class="num">46</td><td class="num">3.7%</td></tr><tr><td>Potential duplicate items</td><td class="num">31</td><td class="num">2.5%</td></tr><tr><td>Negative stock balances</td><td class="num">18</td><td class="num">1.4%</td></tr></tbody><tfoot><tr><th>Records needing attention</th><td class="num">180</td><td class="num">14.4%</td></tr></tfoot></table>
+          </details>
         </div>
         <div class="example-side">
           <h3>What the US$250 data check gives you</h3>
@@ -258,12 +265,15 @@
       <div class="support" id="monthly-support">
         <h3>Your inventory planning team, without the full-time hire.</h3>
         <p>Optional ongoing support, offered after the data check and first phase. Each service is scoped on its own and agreed in writing before it starts. Take one, several or none.</p>
+        <details class="fold">
+        <summary>Show what it covers</summary>
         <ul class="caps">
           <li><b>Demand forecasting</b>Forecasts refreshed from your latest sales or usage history.</li>
           <li><b>Purchase recommendations</b>What to order, how much and when, with supplier lead times built in.</li>
           <li><b>Inventory risk monitoring</b>Early warning on products likely to run out and stock that has stopped moving.</li>
           <li><b>Management reporting</b>The few numbers that matter, in a report your team and owners can read.</li>
         </ul>
+        </details>
       </div>
     </div>
   </section>
@@ -525,6 +535,35 @@
   var hd = document.querySelector('header.site');
   var onS = function () { hd.classList.toggle('scrolled', window.scrollY > 8); };
   window.addEventListener('scroll', onS, { passive: true }); onS();
+  // Folds: open on wider screens, closed on phones; links into a fold open it first
+  (function () {
+    var folds = document.querySelectorAll('.fold'), mq = window.matchMedia('(min-width: 861px)');
+    var sync = function () { if (mq.matches) folds.forEach(function (d) { d.open = true; }); };
+    sync(); mq.addEventListener && mq.addEventListener('change', sync);
+    var openTo = function (id) {
+      var t = id && document.getElementById(id); if (!t) return;
+      t.querySelectorAll('.fold').forEach(function (d) { d.open = true; });
+    };
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function () { openTo(a.getAttribute('href').slice(1)); });
+    });
+    openTo(location.hash.slice(1));
+  })();
+  // Reveal on scroll, once
+  (function () {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var sel = 'main section h2, main section .intro, .stats dl > div, .grid4 > *, .tabs, .split > *, .steps > li, .example, .support, .about > *, .faq, .contact-grid > *';
+    var els = document.querySelectorAll(sel);
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      var sib = el.parentNode.children, i = Array.prototype.indexOf.call(sib, el);
+      if (sib.length > 1 && /grid4|steps|stats/.test(el.parentNode.className + ' ' + el.parentNode.parentNode.className)) el.style.transitionDelay = Math.min(i, 3) * 70 + 'ms';
+      el.classList.add('rv'); io.observe(el);
+    });
+  })();
 </script>
 </body>
 </html>
