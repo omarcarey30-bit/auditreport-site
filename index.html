@@ -60,17 +60,12 @@
       </div>
 
       <div class="panel" aria-label="Preview of a weekly stock report">
-        <div class="panel-head"><h3>Weekly stock report</h3><small>Sample</small></div>
-        <dl class="summary">
-          <div><dt>Out of stock</dt><dd class="s-out">1</dd></div>
-          <div><dt>To reorder</dt><dd class="s-re">3</dd></div>
-          <div><dt>Cash in overstock</dt><dd class="s-over">$3,050</dd></div>
-        </dl>
-        <ul class="mini">
-          <li><span>Oil filter, common sedan<small>0 on hand, sells 42 a week</small></span><span class="chip out">Order 210</span></li>
-          <li><span>Engine oil 5W-30, 5 qt<small>1.4 weeks left</small></span><span class="chip reorder">Order 127</span></li>
-          <li><span>Chrome mirror covers<small>No sales in 6 months, $1,720 at cost</small></span><span class="chip over">Clear out</span></li>
-        </ul>
+        <div class="panel-head"><h3>Weekly stock report</h3><small>Sample, illustrative data</small></div>
+        <ul class="summary" id="hero-summary"></ul>
+        <p class="impact" id="hero-impact"></p>
+        <ul class="mini" id="hero-mini"></ul>
+        <p class="panel-link"><a class="link" href="#sample">See the full sample report</a></p>
+        <noscript><p class="impact">The sample report needs JavaScript to display. Email omar@auditreport.co and I will send it to you.</p></noscript>
       </div>
     </div>
   </div>
@@ -191,29 +186,43 @@
           <li>A suggested purchase order each cycle</li>
         </ul>
       </div>
-      <div class="panel report">
+      <div class="panel report" id="report">
         <div class="panel-head">
-          <h3>Sample stock report</h3>
-          <div class="filters" role="group" aria-label="Filter by status">
-            <button type="button" data-f="all" aria-pressed="true">All</button>
-            <button type="button" data-f="reorder" aria-pressed="false">Reorder</button>
-            <button type="button" data-f="over" aria-pressed="false">Overstocked</button>
-          </div>
+          <h3>Sample inventory report</h3>
+          <small>Illustrative data for an auto parts store</small>
         </div>
-        <table>
+
+        <div class="lvl">
+          <h4>1. Summary: what needs attention</h4>
+        </div>
+        <ul class="summary" id="sum"></ul>
+        <p class="impact" id="sum-impact"></p>
+
+        <div class="lvl">
+          <h4>2. What to do, in order of priority</h4>
+        </div>
+        <ol class="recs" id="recs"></ol>
+
+        <div class="lvl">
+          <h4>3. Product detail</h4>
+          <p>Two columns answer different questions. Replenishment urgency says how soon to act. Suggested purchase says how many units to buy. A product can be urgent, or need no purchase at all.</p>
+          <div class="filters" role="group" aria-label="Filter products">
+            <button type="button" data-f="all" aria-pressed="true">All products</button>
+            <button type="button" data-f="buy" aria-pressed="false">Needs a purchase</button>
+            <button type="button" data-f="excess" aria-pressed="false">Too much stock</button>
+          </div>
+          <p class="fstatus" id="fstatus" aria-live="polite"></p>
+        </div>
+        <table role="table">
           <thead>
-            <tr><th>Item</th><th class="num">Sold / wk</th><th class="num">On hand</th><th class="num">Weeks left</th><th class="num">Value</th><th>Action</th></tr>
+            <tr role="row"><th role="columnheader">Product</th><th role="columnheader" class="num">Sold per week</th><th role="columnheader" class="num">On hand (units)</th><th role="columnheader" class="num">Weeks of stock left</th><th role="columnheader" class="num">Stock value at cost</th><th role="columnheader">Replenishment urgency</th><th role="columnheader" class="num">Suggested purchase (units)</th><th role="columnheader">What to do</th></tr>
           </thead>
-          <tbody id="rows">
-            <tr data-s="reorder"><td class="item">Oil filter, common sedan</td><td class="num" data-label="Sold / wk">42</td><td class="num" data-label="On hand">0</td><td class="num" data-label="Weeks left">0.0</td><td class="num" data-label="Value at cost">$0</td><td class="act"><span class="chip out">Out: order 210</span></td></tr>
-            <tr data-s="reorder"><td class="item">Engine oil 5W-30, 5 qt</td><td class="num" data-label="Sold / wk">35</td><td class="num" data-label="On hand">48</td><td class="num" data-label="Weeks left">1.4</td><td class="num" data-label="Value at cost">$1,152</td><td class="act"><span class="chip reorder">Order 127</span></td></tr>
-            <tr data-s="reorder"><td class="item">Brake pads, front, compact car</td><td class="num" data-label="Sold / wk">12</td><td class="num" data-label="On hand">20</td><td class="num" data-label="Weeks left">1.7</td><td class="num" data-label="Value at cost">$440</td><td class="act"><span class="chip reorder">Order 40</span></td></tr>
-            <tr data-s="ok"><td class="item">Wiper blades, 22 in</td><td class="num" data-label="Sold / wk">9</td><td class="num" data-label="On hand">54</td><td class="num" data-label="Weeks left">6.0</td><td class="num" data-label="Value at cost">$378</td><td class="act"><span class="chip ok">OK</span></td></tr>
-            <tr data-s="over"><td class="item">Alternator, older model</td><td class="num" data-label="Sold / wk">0.5</td><td class="num" data-label="On hand">14</td><td class="num" data-label="Weeks left">28.0</td><td class="num" data-label="Value at cost">$1,330</td><td class="act"><span class="chip over">Stop buying</span></td></tr>
-            <tr data-s="over"><td class="item">Chrome mirror covers, no sales in 6 months</td><td class="num" data-label="Sold / wk">0</td><td class="num" data-label="On hand">40</td><td class="num" data-label="Weeks left">n/a</td><td class="num" data-label="Value at cost">$1,720</td><td class="act"><span class="chip over">Clear out</span></td></tr>
-          </tbody>
+          <tbody id="rows"></tbody>
         </table>
-        <p class="note">Order quantities here cover five weeks of sales (a three-week supplier lead time plus a two-week safety buffer), minus what is on hand. Illustrative numbers for an auto parts store; value is at cost. Your report uses your own items, usage and lead times.</p>
+        <div class="note">
+          <p><b>All figures are illustrative.</b> Your report uses your own products, sales and lead times. Assumptions used here:</p>
+          <ul id="assume"></ul>
+        </div>
       </div>
     </div>
   </section>
@@ -224,10 +233,39 @@
       <p class="intro">Start small, see the result, then decide whether to go further. Every step has a fixed price agreed in advance.</p>
       <ol class="steps">
         <li><h3>Free discovery call</h3><p>Tell me how you track stock today and where it hurts. I tell you what is realistic and what it would take.</p></li>
-        <li><h3>Data check, US$250</h3><p>A short review of your item list and sales history, with a one-page report on how clean your data is and what is fixable. You get a fixed quote for the next phase, and the US$250 is credited in full if you go ahead within 30 days.</p></li>
+        <li><h3>Data check, US$250</h3><p>A short review of your item list and sales history, with a one-page report on how clean your data is and what is fixable. You get a fixed quote for the next phase, and the US$250 is credited in full if you go ahead within 30 days. <a class="link" href="#data-check-example">See an example result</a></p></li>
         <li><h3>Fixed-price first phase</h3><p>One slice of your catalog, for example three or four product families, cleaned, counted and set up with reorder levels. Usually about 4 weeks, with price, scope and delivery date agreed in writing first.</p></li>
-        <li><h3>Monthly support, if you want it</h3><p>Report updates, more product families and forecasts that sharpen as your history grows.</p></li>
+        <li><h3>Monthly support, if you want it</h3><p>Ongoing help once the first phase is done, scoped separately. <a class="link" href="#monthly-support">See what it covers</a></p></li>
       </ol>
+
+      <div class="example" id="data-check-example">
+        <div class="example-main">
+          <h3>Example data check result</h3>
+          <p class="ex-tag">Fictional example, not a real business</p>
+          <table class="dc" id="dc"></table>
+        </div>
+        <div class="example-side">
+          <h3>What the US$250 data check gives you</h3>
+          <ul class="checks">
+            <li>The data quality problems, found and counted</li>
+            <li>How ready your data is for forecasting</li>
+            <li>Where cleanup would help most</li>
+            <li>What the next phase would cover, with a fixed quote</li>
+          </ul>
+          <p class="ex-note"><b>This is a diagnosis, not the full service.</b> The data check finds and sizes the problems. It does not clean your data, build forecasts or set up reports. That is the first phase, and the US$250 is credited toward it if you go ahead within 30 days.</p>
+        </div>
+      </div>
+
+      <div class="support" id="monthly-support">
+        <h3>Your inventory planning team, without the full-time hire.</h3>
+        <p>Optional ongoing support, offered after the data check and first phase. Each service is scoped on its own and agreed in writing before it starts. Take one, several or none.</p>
+        <ul class="caps">
+          <li><b>Demand forecasting</b>Forecasts refreshed from your latest sales or usage history.</li>
+          <li><b>Purchase recommendations</b>What to order, how much and when, with supplier lead times built in.</li>
+          <li><b>Inventory risk monitoring</b>Early warning on products likely to run out and stock that has stopped moving.</li>
+          <li><b>Management reporting</b>The few numbers that matter, in a report your team and owners can read.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -335,15 +373,121 @@
       if (j > -1) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
     });
   });
-  // Report filters
-  var fb = document.querySelectorAll('.filters button');
-  fb.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = b.getAttribute('data-f');
-      fb.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      document.querySelectorAll('#rows tr').forEach(function (r) { r.hidden = !(f === 'all' || r.getAttribute('data-s') === f); });
+  // Sample data: every figure in the sample report and homepage preview is computed from this
+  (function () {
+    var D = {
+      lead: 3, buffer: 2, excessWeeks: 13,
+      products: [
+        { name: 'Oil filter, common sedan', short: 'oil filters', sold: 42, onHand: 0, value: 0 },
+        { name: 'Engine oil 5W-30, 5 qt', short: 'engine oil', sold: 35, onHand: 48, value: 1152 },
+        { name: 'Brake pads, front, compact car', short: 'brake pads', sold: 12, onHand: 20, value: 440 },
+        { name: 'Wiper blades, 22 in', short: 'wiper blades', sold: 9, onHand: 54, value: 378 },
+        { name: 'Alternator, older model', short: 'alternators', sold: 0.5, onHand: 14, value: 1330 },
+        { name: 'Chrome mirror covers', short: 'mirror covers', sold: 0, onHand: 40, value: 1720, note: 'No sales in 6 months' }
+      ],
+      dataCheck: { records: 1250, issues: [['Missing product costs', 85], ['Missing product categories', 46], ['Potential duplicate items', 31], ['Negative stock balances', 18]] }
+    };
+    var cover = D.lead + D.buffer;
+    var $ = function (id) { return document.getElementById(id); };
+    var money = function (n) { return '$' + n.toLocaleString('en-US'); };
+    var list = function (a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; };
+    var T = {
+      out: ['out', 'Urgent: out of stock', 'Order now', 'Now', 1],
+      low: ['reorder', 'High: may run out before delivery', 'Order this week', 'This week', 2],
+      soon: ['reorder', 'Medium: order soon', 'Order soon', 'Soon', 3],
+      pause: ['over', 'None: overstocked', 'Pause purchases', 'Hold', 4],
+      review: ['over', 'None: no recent sales', 'Review for clearance or return', 'Review', 5],
+      ok: ['ok', 'None: well covered', 'No purchase needed', 'No action', 6]
+    };
+    D.products.forEach(function (p) {
+      p.weeks = p.sold > 0 ? p.onHand / p.sold : null;
+      p.buy = Math.max(0, Math.ceil(p.sold * cover - p.onHand));
+      p.status = p.sold > 0 && p.onHand === 0 ? 'out' : (p.sold === 0 || p.weeks > D.excessWeeks) ? 'excess' : p.weeks < D.lead ? 'low' : 'ok';
+      p.act = p.status === 'excess' ? (p.sold === 0 ? 'review' : 'pause') : p.status === 'ok' ? (p.buy > 0 ? 'soon' : 'ok') : p.status;
     });
-  });
+    var P = D.products;
+    var by = function (s) { return P.filter(function (p) { return p.status === s; }); };
+    var out = by('out'), low = by('low'), exc = by('excess');
+    var flagged = exc.reduce(function (t, p) { return t + p.value; }, 0);
+    var wk = function (p) { return p.weeks === null ? 'n/a (no sales)' : p.weeks.toFixed(1); };
+    var plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
+
+    var summary = '<li><b class="s-out">' + out.length + '</b><span>' + (out.length === 1 ? 'product is' : 'products are') + ' already out of stock</span></li>' +
+      '<li><b class="s-re">' + low.length + '</b><span>more ' + (low.length === 1 ? 'product is' : 'products are') + ' at risk of running out</span></li>' +
+      '<li><b class="s-over">' + money(flagged) + '</b><span>of stock value flagged for review</span></li>';
+    var caution = 'The flagged value is what the stock cost you, not cash you are guaranteed to get back.';
+    $('hero-summary').innerHTML = summary;
+    $('sum').innerHTML = summary;
+    $('hero-impact').innerHTML = 'Products that run out cost sales. Slow stock ties up cash. ' + caution;
+    $('sum-impact').innerHTML = 'Running out means customers buy elsewhere. The ' + money(flagged) + ' sits in ' + list(exc.map(function (p) { return p.short; })) + ', which are selling slowly or not at all. Selling, returning or simply not rebuying them may free some of it. ' + caution;
+
+    // Homepage preview rows: first out, first low, largest excess value
+    var big = exc.slice().sort(function (a, b) { return b.value - a.value; })[0];
+    $('hero-mini').innerHTML = [out[0], low[0], big].filter(Boolean).map(function (p) {
+      var sub = p.status === 'out' ? p.onHand + ' on hand, sells ' + p.sold + ' a week' : p.status === 'low' ? wk(p) + ' weeks left' : (p.note || wk(p) + ' weeks of stock') + ', ' + money(p.value) + ' at cost';
+      var chip = p.buy > 0 ? 'Order ' + p.buy : 'Review';
+      return '<li><span>' + p.name + '<small>' + sub + '</small></span><span class="chip ' + T[p.act][0] + '">' + chip + '</span></li>';
+    }).join('');
+
+    // Recommendations, most urgent first
+    $('recs').innerHTML = P.slice().sort(function (a, b) { return T[a.act][4] - T[b.act][4] || (a.weeks || 0) - (b.weeks || 0); }).map(function (p) {
+      var t = T[p.act], title, text;
+      if (p.act === 'out') { title = 'Order ' + p.short + ' now'; text = 'Out of stock, and it sells ' + p.sold + ' a week. Order ' + p.buy + ', enough for ' + cover + ' weeks of sales.'; }
+      else if (p.act === 'low' || p.act === 'soon') { title = 'Order ' + p.short + (p.act === 'low' ? ' this week' : ' soon'); text = wk(p) + ' weeks of stock left, but a normal order takes ' + D.lead + ' weeks to arrive' + (p.act === 'low' ? ', so it may run out first' : '') + '. Order ' + p.buy + (p.act === 'low' ? ' and ask the supplier if delivery can be faster.' : '.'); }
+      else if (p.act === 'pause') { title = 'Pause purchases of ' + p.short; text = p.onHand + ' on hand covers ' + wk(p) + ' weeks of sales, with ' + money(p.value) + ' tied up. Buy none until stock runs down.'; }
+      else if (p.act === 'review') { title = 'Review ' + p.short + ' for clearance or supplier return'; text = (p.note || 'No recent sales') + ', and ' + p.onHand + ' on hand ties up ' + money(p.value) + ' at cost. Ask the supplier to take them back, or sell them at a reduced price.'; }
+      else { title = 'No purchase needed for ' + p.short; text = wk(p) + ' weeks of stock left, more than the ' + cover + ' weeks needed. Check again next week.'; }
+      return '<li><span class="chip ' + t[0] + '">' + t[3] + '</span><div><b>' + title + '</b><p>' + text + '</p></div></li>';
+    }).join('');
+
+    // Product detail table
+    $('rows').innerHTML = P.map(function (p) {
+      var t = T[p.act];
+      return '<tr role="row" data-buy="' + (p.buy > 0) + '" data-st="' + p.status + '"><td role="cell" class="item">' + p.name + (p.note ? '<small>' + p.note + '</small>' : '') + '</td>' +
+        '<td role="cell" class="num" data-label="Sold per week">' + p.sold + '</td>' +
+        '<td role="cell" class="num" data-label="On hand (units)">' + p.onHand + '</td>' +
+        '<td role="cell" class="num" data-label="Weeks of stock left">' + wk(p) + '</td>' +
+        '<td role="cell" class="num" data-label="Stock value at cost">' + money(p.value) + '</td>' +
+        '<td role="cell" data-label="Replenishment urgency"><span class="chip ' + t[0] + '">' + t[1] + '</span></td>' +
+        '<td role="cell" class="num" data-label="Suggested purchase (units)">' + p.buy + '</td>' +
+        '<td role="cell" class="act" data-label="What to do">' + t[2] + '</td></tr>';
+    }).join('');
+    $('assume').innerHTML = [
+      'Supplier lead time is ' + D.lead + ' weeks, plus a ' + D.buffer + '-week safety buffer, so each purchase aims to cover ' + cover + ' weeks of sales.',
+      'Suggested purchase = ' + cover + ' weeks of sales minus units on hand, never below zero.',
+      'No purchase orders are on the way and nothing is on backorder.',
+      'Average weekly sales stay the same.',
+      'Stock counts as too much when it covers more than ' + D.excessWeeks + ' weeks of sales, or the product has not sold.',
+      'Values are at cost.'
+    ].map(function (x) { return '<li>' + x + '</li>'; }).join('');
+
+    // Report filters
+    var fb = document.querySelectorAll('.filters button'), fs = $('fstatus');
+    var show = function (f) {
+      var n = 0;
+      document.querySelectorAll('#rows tr').forEach(function (r) {
+        var ok = f === 'all' || (f === 'buy' ? r.getAttribute('data-buy') === 'true' : r.getAttribute('data-st') === f);
+        r.hidden = !ok; if (ok) n++;
+      });
+      fs.textContent = 'Showing ' + n + ' of ' + P.length + ' products';
+    };
+    fb.forEach(function (b) {
+      b.addEventListener('click', function () {
+        fb.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        show(b.getAttribute('data-f'));
+      });
+    });
+    show('all');
+
+    // Example data check
+    var iss = D.dataCheck.issues, rec = D.dataCheck.records;
+    var tot = iss.reduce(function (t, i) { return t + i[1]; }, 0);
+    var pct = function (n) { return (n / rec * 100).toFixed(1) + '%'; };
+    $('dc').innerHTML = '<caption>' + rec.toLocaleString('en-US') + ' product records. Each record is counted in one issue category only.</caption>' +
+      '<thead><tr><th>Issue found</th><th class="num">Records</th><th class="num">Share of total</th></tr></thead><tbody>' +
+      iss.map(function (i) { return '<tr><td>' + i[0] + '</td><td class="num">' + i[1] + '</td><td class="num">' + pct(i[1]) + '</td></tr>'; }).join('') +
+      '</tbody><tfoot><tr><th>Records needing attention</th><td class="num">' + tot + '</td><td class="num">' + pct(tot) + '</td></tr></tfoot>';
+  })();
   // Copy email
   document.querySelectorAll('.copy').forEach(function (b) {
     b.addEventListener('click', function () {
