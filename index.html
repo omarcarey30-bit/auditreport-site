@@ -10,11 +10,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://auditreport.co/">
 <meta property="og:image" content="https://auditreport.co/omar-martin.jpg">
+<meta property="og:image:alt" content="Omar Martin">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://auditreport.co/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2238'/%3E%3Cpath d='M9 23V9h7a4.5 4.5 0 0 1 0 9H9' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="plex-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="plex-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <script>document.documentElement.className += ' js';</script>
 <script type="application/ld+json">
 {
@@ -41,7 +44,9 @@
       <a href="#services">Services</a>
       <a href="#industries">Industries</a>
       <a href="#sample">Sample report</a>
+      <a href="#how">How it works</a>
       <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
       <a class="btn small" href="#contact">Contact</a>
     </nav>
   </div>
@@ -240,6 +245,7 @@
         <li><h3>Fixed-price first phase</h3><p>One slice of your catalog, for example three or four product families, cleaned, counted and set up with reorder levels. Usually about 4 weeks, with price, scope and delivery date agreed in writing first.</p></li>
         <li><h3>Monthly support, if you want it</h3><p>Ongoing help once the first phase is done, scoped separately. <a class="link" href="#monthly-support">See what it covers</a></p></li>
       </ol>
+      <div class="actions step-cta"><a class="btn" href="#contact">Request a free discovery call</a><span class="note-inline">Free, no obligation. The data check comes next, only if it makes sense.</span></div>
 
       <div class="example" id="data-check-example">
         <div class="example-main">
@@ -280,7 +286,7 @@
 
   <section id="about">
     <div class="wrap about">
-      <img src="omar-martin.jpg" width="400" height="400" alt="Omar Martin">
+      <img src="omar-martin.jpg" width="400" height="400" alt="Omar Martin" loading="lazy">
       <div>
         <h2>About</h2>
         <p>I'm Omar Martin. I have over 10 years of experience in beverage distribution, including warehouse management, demand forecasting, purchasing and delivery operations. My work has covered forecasting monthly orders, planning container shipments, managing stock and planning delivery routes.</p>
@@ -515,7 +521,7 @@
       e.preventDefault();
       var d = {}; new FormData(f).forEach(function (v, k) { d[k] = v; });
       if (d._gotcha) { location.href = 'thanks.html'; return; }
-      btn.disabled = true; btn.textContent = 'Sending...'; box.hidden = true;
+      btn.disabled = true; btn.textContent = 'Sending…'; box.hidden = true;
       var ctl = new AbortController(); var t = setTimeout(function () { ctl.abort(); }, 15000);
       fetch('https://formspree.io/f/mdegqvok', {
         method: 'POST', signal: ctl.signal,
