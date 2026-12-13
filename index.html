@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2238'/%3E%3Cpath d='M9 23V9h7a4.5 4.5 0 0 1 0 9H9' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="plex-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="plex-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 <script>document.documentElement.className += ' js' + (window.HTMLDialogElement ? ' panels' : '');</script>
 <script type="application/ld+json">
 {
@@ -88,6 +88,124 @@
       </dl>
     </div>
   </div>
+
+  <!-- Showcase: visuals below are pre-rendered final frames from the sample data in the script (D). If you edit D, update the numbers here. -->
+  <section id="showcase" class="tint sc-sec" aria-labelledby="showcase-title">
+    <div class="wrap">
+      <h2 id="showcase-title">Problems I help fix</h2>
+      <p class="intro">Four common problems, each with a quick look at the answer. Every figure comes from the sample data used in the sample report.</p>
+      <div class="sc" id="showcase-stage">
+        <div class="sc-top">
+          <div class="sc-tabs" role="tablist" aria-label="Problem areas">
+            <button type="button" role="tab" id="sc-t1" aria-controls="sc-p1" aria-selected="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10l12-6 12 6v12l-12 6-12-6z"/><path d="M4 10l12 6 12-6M16 16v12"/></svg><span>Inventory</span><i class="bar" aria-hidden="true"></i></button>
+            <button type="button" role="tab" id="sc-t2" aria-controls="sc-p2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h24"/><path d="M5 21l6-6 5 4 10-11"/><path d="M21 8h5v5"/></svg><span>Forecasting</span><i class="bar" aria-hidden="true"></i></button>
+            <button type="button" role="tab" id="sc-t3" aria-controls="sc-p3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 9l-7 7 7 7M21 9l7 7-7 7M18 6l-4 20"/></svg><span>Automation</span><i class="bar" aria-hidden="true"></i></button>
+            <button type="button" role="tab" id="sc-t4" aria-controls="sc-p4" aria-selected="false" tabindex="-1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V5M5 27h22"/><path d="M10 22v-6M15 22V10M20 22v-9M25 22v-4"/></svg><span>Reporting</span><i class="bar" aria-hidden="true"></i></button>
+          </div>
+          <button type="button" class="sc-toggle" aria-label="Pause slideshow"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ic-pause" d="M5 3v10M11 3v10"/><path class="ic-play" d="M5 3l8 5-8 5z"/></svg><span>Pause</span></button>
+        </div>
+
+        <div class="sc-stage">
+          <div class="sc-panel on" role="tabpanel" id="sc-p1" aria-labelledby="sc-t1">
+            <div class="sc-copy">
+              <p class="sc-eyebrow">Inventory and supply chain operations</p>
+              <h3 class="sc-q">Why are we out of the fast seller while slow stock sits on the shelf?</h3>
+              <p class="sc-a">I clean up your item list and counts, then show what is fast, slow, out or sitting, with reorder levels that match how long your supplier takes to deliver.</p>
+              <a class="link" href="#sample" aria-haspopup="dialog">See the full sample report</a>
+            </div>
+            <div class="sc-vis">
+              <p class="sc-key"><span><i class="k-lead"></i>Delivery takes 3 weeks</span><span><i class="k-over"></i>Over 13 weeks is too much</span></p>
+              <ul class="bars" aria-label="Weeks of stock left, four of the six sample products">
+                <li style="--i:0"><div class="r-top"><span>Oil filter, common sedan<small>0 weeks left</small></span><span class="chip out">Out</span></div><div class="track"><i class="fill f-out" style="--w:0%"></i></div></li>
+                <li style="--i:1"><div class="r-top"><span>Engine oil 5W-30, 5 qt<small>1.4 weeks left</small></span><span class="chip reorder">Running low</span></div><div class="track"><i class="fill f-low" style="--w:4.7%"></i></div></li>
+                <li style="--i:2"><div class="r-top"><span>Wiper blades, 22 in<small>6.0 weeks left</small></span><span class="chip ok">Covered</span></div><div class="track"><i class="fill f-ok" style="--w:20%"></i></div></li>
+                <li style="--i:3"><div class="r-top"><span>Alternator, older model<small>28.0 weeks left</small></span><span class="chip over">Too much</span></div><div class="track"><i class="fill f-over" style="--w:93.3%"></i></div></li>
+              </ul>
+              <p class="sc-cap">Sample, illustrative data</p>
+            </div>
+          </div>
+
+          <div class="sc-panel" role="tabpanel" id="sc-p2" aria-labelledby="sc-t2">
+            <div class="sc-copy">
+              <p class="sc-eyebrow">Demand forecasting and purchase planning</p>
+              <h3 class="sc-q">How much should I order, and when?</h3>
+              <p class="sc-a">Your sales history becomes order quantities and timing. If a normal delivery takes longer than your stock lasts, you see it before the shelf is empty.</p>
+              <a class="link" href="#sample" aria-haspopup="dialog">See the buying recommendations</a>
+            </div>
+            <div class="sc-vis">
+              <p class="fc-title"><b>Engine oil 5W-30</b><span>48 on hand, sells 35 a week</span></p>
+              <div class="fc" role="img" aria-label="Chart: 48 units of engine oil run out after about 1.4 weeks, but a normal delivery takes 3 weeks, leaving about 1.6 weeks with no stock.">
+                <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                  <rect class="fc-gap" x="122.5" y="20" width="110" height="140"/>
+                  <path class="fc-base" d="M30 160H300"/>
+                  <path class="fc-mark" d="M232.5 20V160"/>
+                  <path class="fc-line" pathLength="1" d="M30 25.6L122.5 160"/>
+                  <path class="fc-line2" pathLength="1" d="M122.5 160H232.5"/>
+                  <circle class="fc-dot" cx="30" cy="25.6" r="4.5"/>
+                </svg>
+                <span class="fl fl-start">48 on hand today</span>
+                <span class="fl fl-gap">No stock for about 1.6 weeks</span>
+                <span class="fl fl-del">Normal delivery</span>
+                <span class="fx" style="left:9.4%">Today</span><span class="fx" style="left:30.5%">Week 1</span><span class="fx" style="left:51.6%">Week 2</span><span class="fx" style="left:72.7%">Week 3</span><span class="fx" style="left:93.8%">Week 4</span>
+              </div>
+              <p class="fc-foot"><span class="chip reorder fc-chip">Order 127 now</span><span>Then ask the supplier if delivery can be faster.</span></p>
+              <p class="sc-cap">Sample, illustrative data</p>
+            </div>
+          </div>
+
+          <div class="sc-panel" role="tabpanel" id="sc-p3" aria-labelledby="sc-t3">
+            <div class="sc-copy">
+              <p class="sc-eyebrow">Python and Excel automation</p>
+              <h3 class="sc-q">Who spends Monday copying exports into a spreadsheet?</h3>
+              <p class="sc-a">Python and Excel routines pull the exports, clean them and build the report, so it is ready when you open it. You review it instead of building it.</p>
+              <a class="link" href="#how" aria-haspopup="dialog">See how it works</a>
+            </div>
+            <div class="sc-vis">
+              <ul class="srcs" aria-label="Where the data comes from">
+                <li style="--i:0">POS export</li><li style="--i:1">Supplier invoices</li><li style="--i:2">Spreadsheet</li>
+              </ul>
+              <svg class="flow" viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M50 0L150 36"/><path pathLength="1" d="M150 0V36"/><path pathLength="1" d="M250 0L150 36"/></svg>
+              <div class="rep">
+                <div class="rep-h"><b>Weekly stock report</b><span class="chip ok">Built automatically</span></div>
+                <ol class="runs">
+                  <li style="--i:0"><i class="tick"></i>Pull the latest exports</li>
+                  <li style="--i:1"><i class="tick"></i>Clean and match the records</li>
+                  <li style="--i:2"><i class="tick"></i>Work out what to order</li>
+                  <li style="--i:3"><i class="tick"></i>Build the report</li>
+                </ol>
+                <p class="ready">Ready when you open it</p>
+              </div>
+              <p class="sc-cap">Illustrative</p>
+            </div>
+          </div>
+
+          <div class="sc-panel" role="tabpanel" id="sc-p4" aria-labelledby="sc-t4">
+            <div class="sc-copy">
+              <p class="sc-eyebrow">Reporting and analytics</p>
+              <h3 class="sc-q">Where is my cash tied up?</h3>
+              <p class="sc-a">A short report with stock at risk, cash tied up in slow stock and what to do next, not a wall of rows.</p>
+              <a class="link" href="#sample" aria-haspopup="dialog">See the sample report</a>
+            </div>
+            <div class="sc-vis">
+              <div class="split-bar">
+                <p class="sb-title"><b>Where the $5,020 of stock sits</b></p>
+                <div class="stack" role="img" aria-label="Stock value: $3,050 too much stock, $1,592 running low, $378 well covered.">
+                  <i class="seg g-over" style="flex:3050 0 0"></i><i class="seg g-low" style="flex:1592 0 0"></i><i class="seg g-ok" style="flex:378 0 0"></i>
+                </div>
+                <ul class="lg">
+                  <li><i class="sw g-over"></i><span>Too much stock, 2 products</span><b>$3,050</b></li>
+                  <li><i class="sw g-low"></i><span>Running low, 2 products</span><b>$1,592</b></li>
+                  <li><i class="sw g-ok"></i><span>Well covered, 1 product</span><b>$378</b></li>
+                </ul>
+                <p class="sb-note">The flagged value is what the stock cost you, not cash you are guaranteed to get back.</p>
+              </div>
+              <p class="sc-cap">Sample, illustrative data</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="services">
     <div class="wrap">
@@ -408,7 +526,7 @@
 
 <script>
   // Industry tabs
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#industries [role="tab"]'));
   function select(t) {
     tabs.forEach(function (x) {
       var on = x === t;
@@ -539,6 +657,55 @@
       '<thead><tr><th>Issue found</th><th class="num">Records</th><th class="num">Share of total</th></tr></thead><tbody>' +
       iss.map(function (i) { return '<tr><td>' + i[0] + '</td><td class="num">' + i[1] + '</td><td class="num">' + pct(i[1]) + '</td></tr>'; }).join('') +
       '</tbody><tfoot><tr><th>Records needing attention</th><td class="num">' + tot + '</td><td class="num">' + pct(tot) + '</td></tr></tfoot>';
+  })();
+  // Showcase: slides advance when the active tab's progress bar finishes (CSS animation). Plays once through, then rests. Also stops on Pause or picking a tab, and holds on hover, focus or off-screen.
+  (function () {
+    var box = document.getElementById('showcase-stage'); if (!box) return;
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    var toggle = box.querySelector('.sc-toggle'), tLabel = toggle.querySelector('span');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var still = reduce || !window.matchMedia('(min-width: 861px)').matches; // phones: the card is taller than the screen, so tap-only
+    var cur = 0, auto = !still, held = false, seen = false;
+    toggle.hidden = still;
+    function paint() {
+      box.classList.toggle('play', auto);
+      box.classList.toggle('idle', held || !seen || document.hidden);
+      tLabel.textContent = auto ? 'Pause' : 'Play';
+      toggle.setAttribute('aria-label', auto ? 'Pause slideshow' : 'Play slideshow');
+    }
+    function show(i) {
+      cur = i;
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[k].classList.toggle('on', on);
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { auto = false; show(i); paint(); });
+      t.addEventListener('keydown', function (e) {
+        var j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+        if (j > -1) { e.preventDefault(); auto = false; show(j); paint(); tabs[j].focus(); }
+      });
+    });
+    toggle.addEventListener('click', function () { auto = !auto; if (auto && cur === tabs.length - 1) show(0); paint(); });
+    box.addEventListener('animationend', function (e) {
+      if (e.animationName !== 'scFill' || !auto) return;
+      if (cur < tabs.length - 1) show(cur + 1); else auto = false; // one full cycle, then rest on the last slide
+      paint();
+    });
+    box.addEventListener('mouseenter', function () { held = true; paint(); });
+    box.addEventListener('mouseleave', function () { held = false; paint(); });
+    box.addEventListener('focusin', function () { held = true; paint(); });
+    box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) { held = false; paint(); } });
+    document.addEventListener('visibilitychange', paint);
+    var live = function () { box.classList.add('live'); };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) live(); paint(); }, { threshold: 0.3 }).observe(box);
+    } else { seen = true; live(); }
+    paint();
   })();
   // Copy email
   document.querySelectorAll('.copy').forEach(function (b) {

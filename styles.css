@@ -401,3 +401,153 @@ html:not(.panels) dialog.drawer { display: block; position: static; width: auto;
 html:not(.panels) .drawer-close, html:not(.panels) .drawer-cta { display: none; }
 html:not(.panels) .drawer-head { padding: 0; border: 0; }
 html:not(.panels) .drawer-body { padding: 1.25rem 0 0; }
+
+/* Showcase: auto-advancing problem slides. Base styles are each slide's final frame; animations only run from an earlier state. */
+.sc-sec { padding: 4.5rem 0; }
+.sc { background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 2px rgba(15,34,56,0.05), 0 12px 32px rgba(15,34,56,0.08); overflow: hidden; }
+.sc-top { display: none; border-bottom: 1px solid var(--line); }
+.js .sc-top { display: flex; align-items: stretch; }
+.sc-tabs { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); }
+.sc-tabs button { position: relative; display: flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 60px; padding: 0.9rem 0.75rem 1rem; font: inherit; font-weight: 600; font-size: 0.98rem; color: var(--muted); background: none; border: 0; cursor: pointer; transition: color 0.15s ease, background 0.15s ease; }
+.sc-tabs button:hover { color: var(--navy); background: var(--tint); }
+.sc-tabs button[aria-selected="true"] { color: var(--navy); }
+.sc-tabs button:focus-visible, .sc-toggle:focus-visible { outline-offset: -4px; }
+.sc-tabs svg { flex: none; width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sc-tabs .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; overflow: hidden; }
+.sc-tabs button[aria-selected="true"] .bar { background: var(--line); }
+.sc-tabs button[aria-selected="true"] .bar::after { content: ""; display: block; height: 100%; background: var(--blue); transform-origin: left; }
+.sc.play .sc-tabs button[aria-selected="true"] .bar::after { animation: scFill 8s linear backwards; }
+.sc.play.idle .sc-tabs button[aria-selected="true"] .bar::after { animation-play-state: paused; }
+.sc-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 6.5rem; min-height: 48px; padding: 0 1rem; font: inherit; font-weight: 600; font-size: 0.93rem; color: var(--navy); background: #fff; border: 0; border-left: 1px solid var(--line); cursor: pointer; }
+.sc-toggle:hover { background: var(--tint); }
+.sc-toggle[hidden] { display: none; }
+.sc-toggle svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+.sc-toggle .ic-play { fill: currentColor; stroke: none; }
+.sc:not(.play) .ic-pause, .sc.play .ic-play { display: none; }
+
+.sc-stage { display: grid; gap: 3rem; padding: 2.5rem; }
+.sc-panel { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 3rem; align-items: center; }
+.sc-panel > * { min-width: 0; }
+.js .sc-stage { gap: 0; align-items: stretch; }
+.js .sc-panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(8px); transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s; }
+.js .sc-panel.on { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.sc-eyebrow { margin: 0 0 0.6rem; font-size: 0.88rem; font-weight: 600; color: var(--blue); }
+.sc-q { margin: 0 0 1rem; font-size: clamp(1.5rem, 2.7vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; font-weight: 700; color: var(--navy); text-wrap: balance; }
+.sc-a { margin: 0 0 1.25rem; max-width: 30rem; color: var(--muted); }
+.sc-vis { background: var(--tint); border-radius: 10px; padding: 1.25rem 1.25rem 1rem; }
+.sc-cap { margin: 0.9rem 0 0; font-size: 0.82rem; color: var(--muted); text-align: right; }
+
+/* Slide 1: weeks of stock */
+.sc-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0 0 1rem; font-size: 0.85rem; color: var(--muted); }
+.sc-key span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.sc-key i { width: 3px; height: 14px; border-radius: 2px; }
+.k-lead, .bars .track::before { background: var(--blue); }
+.k-over, .bars .track::after { background: var(--amber); }
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
+.r-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; font-size: 0.95rem; font-weight: 500; color: var(--navy); line-height: 1.3; }
+.r-top small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+.bars .track { position: relative; height: 10px; margin-top: 0.4rem; background: #fff; border: 1px solid var(--line); border-radius: 5px; }
+.bars .track::before, .bars .track::after { content: ""; position: absolute; top: -4px; bottom: -4px; width: 2px; z-index: 1; }
+.bars .track::before { left: 10%; }
+.bars .track::after { left: 43.3%; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); border-radius: 5px; transform-origin: left; }
+.f-out { background: var(--red); }
+.f-low { background: var(--blue); }
+.f-ok { background: var(--green); }
+.f-over { background: var(--amber); }
+
+/* Slide 2: run-out chart */
+.fc-title { display: flex; flex-direction: column; margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.35; }
+.fc-title b { color: var(--navy); }
+.fc-title span { color: var(--muted); font-size: 0.9rem; }
+.fc { position: relative; aspect-ratio: 8 / 5; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.fc svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fc-gap { fill: #FBE9E7; }
+.fc-base { stroke: var(--line); stroke-width: 1.5; fill: none; }
+.fc-mark { stroke: var(--navy); stroke-width: 1.5; stroke-dasharray: 4 4; fill: none; opacity: 0.6; }
+.fc-line, .fc-line2 { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; }
+.fc-line { stroke: var(--blue); }
+.fc-line2 { stroke: var(--red); }
+.fc-dot { fill: var(--blue); }
+.fl { position: absolute; font-size: 0.82rem; line-height: 1.25; color: var(--text); }
+.fl-start { left: 13%; top: 6%; }
+.fl-gap { left: 38.5%; top: 33%; width: 34%; text-align: center; font-weight: 600; color: #8E2A1E; }
+.fl-del { left: 74.5%; top: 3%; width: 24%; }
+.fx { position: absolute; top: 84%; transform: translateX(-50%); font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+.fc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0.85rem 0 0; font-size: 0.92rem; color: var(--muted); }
+
+/* Slide 3: automation flow */
+.srcs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.srcs li { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0.55rem 0.5rem; background: #fff; border: 1px solid var(--line); border-radius: 8px; text-align: center; font-size: 0.9rem; font-weight: 500; line-height: 1.25; color: var(--navy); }
+.flow { display: block; width: 100%; height: 38px; }
+.flow path { stroke: var(--blue); stroke-width: 2; fill: none; vector-effect: non-scaling-stroke; }
+.rep { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.rep-h { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--line); color: var(--navy); }
+.runs { list-style: none; margin: 0; padding: 0.35rem 1rem; }
+.runs li { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.runs li:last-child { border-bottom: 0; }
+.tick { flex: none; position: relative; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--green); }
+.tick::after { content: ""; position: absolute; left: 0.3rem; top: 0.31rem; width: 0.6rem; height: 0.3rem; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg); }
+.ready { margin: 0; padding: 0.7rem 1rem; background: #E5F3EA; color: #1F5A38; font-weight: 600; font-size: 0.95rem; }
+
+/* Slide 4: report numbers */
+.sc-tabs button, .sc-toggle, .sc-panel a { scroll-margin-top: 90px; }
+.split-bar { padding: 1.1rem 1.25rem; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.sb-title { margin: 0 0 0.65rem; font-size: 0.95rem; color: var(--navy); }
+.stack { display: flex; gap: 2px; height: 22px; border-radius: 6px; overflow: hidden; }
+.seg { display: block; transform-origin: left; }
+.g-over { background: var(--amber); }
+.g-low { background: var(--blue); }
+.g-ok { background: var(--green); }
+.lg { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.35rem; font-size: 0.93rem; }
+.lg li { display: flex; align-items: center; gap: 0.6rem; }
+.lg span { flex: 1; color: var(--muted); }
+.lg b { color: var(--navy); font-variant-numeric: tabular-nums; }
+.sw { flex: none; width: 0.8rem; height: 0.8rem; border-radius: 3px; }
+.sb-note { margin: 0.8rem 0 0; font-size: 0.85rem; color: var(--muted); }
+
+/* Showcase motion: starts when the section scrolls into view, and again each time a slide appears */
+@keyframes scFill { from { transform: scaleX(0); } }
+@keyframes scGrow { from { transform: scaleX(0); } }
+@keyframes scPop { from { opacity: 0; transform: scale(0.8); } }
+@keyframes scSlide { from { opacity: 0; transform: translateX(-12px); } }
+@keyframes scDrop { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes scFade { from { opacity: 0; } }
+@keyframes scDraw { from { stroke-dashoffset: 1; } }
+@keyframes scReveal { from { clip-path: inset(0 0 100% 0); } }
+.sc.live .sc-panel.on .fill { animation: scGrow 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.15s + var(--i, 0) * 0.14s) backwards; }
+.sc.live .sc-panel.on .bars .chip { animation: scPop 0.35s ease-out calc(0.6s + var(--i, 0) * 0.14s) backwards; }
+.sc.live .sc-panel.on .fc-line { animation: scDraw 1.1s ease-out 0.3s backwards; }
+.sc.live .sc-panel.on .fc-line2 { animation: scDraw 0.7s ease-out 1.4s backwards; }
+.sc.live .sc-panel.on .fc-dot, .sc.live .sc-panel.on .fl-start { animation: scFade 0.3s ease-out 0.2s backwards; }
+.sc.live .sc-panel.on .fc-mark, .sc.live .sc-panel.on .fl-del { animation: scFade 0.4s ease-out 1.2s backwards; }
+.sc.live .sc-panel.on .fc-gap { animation: scFade 0.5s ease-out 1.5s backwards; }
+.sc.live .sc-panel.on .fl-gap { animation: scFade 0.5s ease-out 1.8s backwards; }
+.sc.live .sc-panel.on .fc-chip { animation: scDrop 0.45s ease-out 2.2s backwards; }
+.sc.live .sc-panel.on .srcs li { animation: scSlide 0.4s ease-out calc(var(--i, 0) * 0.12s) backwards; }
+.sc.live .sc-panel.on .flow { animation: scReveal 0.6s ease-out 0.45s backwards; }
+.sc.live .sc-panel.on .runs li { animation: scFade 0.35s ease-out calc(1s + var(--i, 0) * 0.45s) backwards; }
+.sc.live .sc-panel.on .tick { animation: scPop 0.3s ease-out calc(1.1s + var(--i, 0) * 0.45s) backwards; }
+.sc.live .sc-panel.on .ready { animation: scFade 0.5s ease-out 3s backwards; }
+.sc.live .sc-panel.on .seg { animation: scGrow 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s backwards; }
+.sc.live .sc-panel.on .seg:nth-child(2) { animation-delay: 0.5s; }
+.sc.live .sc-panel.on .seg:nth-child(3) { animation-delay: 0.8s; }
+.sc.live .sc-panel.on .lg li, .sc.live .sc-panel.on .sb-note { animation: scFade 0.5s ease-out 1.2s backwards; }
+
+@media (max-width: 860px) {
+  .sc-panel { grid-template-columns: 1fr; gap: 1.75rem; align-content: start; }
+  .sc-stage { padding: 1.75rem; }
+  .sc-a { max-width: none; }
+}
+@media (max-width: 640px) {
+  .sc-sec { padding: 3rem 0; }
+  .js .sc-top { flex-direction: column; }
+  .sc-tabs { grid-template-columns: repeat(2, 1fr); }
+  .sc-tabs button { min-height: 52px; padding: 0.8rem 0.5rem 0.9rem; }
+  .sc-toggle { min-height: 48px; border-left: 0; border-top: 1px solid var(--line); }
+  .sc-stage { padding: 1.25rem 1rem; }
+  .sc-vis { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .sc-panel, .sc-tabs button { transition: none; }
+}
