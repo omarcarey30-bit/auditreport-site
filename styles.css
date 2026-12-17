@@ -39,9 +39,9 @@ nav a { text-decoration: none; font-size: 0.95rem; font-weight: 500; color: var(
 nav a:hover { color: var(--navy); }
 
 /* Buttons */
-.btn { display: inline-block; background: var(--blue); color: #fff; font-weight: 600; font-size: 1rem; text-decoration: none; padding: 0.8rem 1.35rem; border-radius: var(--radius); border: 1px solid var(--blue); transition: background 0.15s ease; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; background: var(--blue); color: #fff; font-weight: 600; font-size: 1rem; text-decoration: none; padding: 0.8rem 1.35rem; border-radius: var(--radius); border: 1px solid var(--blue); transition: background 0.15s ease; }
 .btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
-.btn.small { padding: 0.55rem 1rem; font-size: 0.95rem; }
+.btn.small { padding: 0.55rem 1rem; font-size: 0.95rem; min-height: 44px; }
 .btn.light { background: #fff; color: var(--navy); border-color: #fff; }
 .btn.light:hover { background: var(--tint); }
 .link { font-weight: 600; color: var(--blue); text-decoration: none; }
@@ -370,7 +370,7 @@ footer .links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
 html.lock { overflow: hidden; }
 .drawer-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1.5rem; background: #fff; border-bottom: 1px solid var(--line); }
 .drawer-head h2 { margin: 0; font-size: clamp(1.3rem, 2.4vw, 1.65rem); }
-.drawer-close { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.95rem; font: inherit; font-weight: 600; font-size: 0.95rem; color: var(--navy); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; flex: none; }
+.drawer-close { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; min-width: 48px; justify-content: center; padding: 0 0.95rem; font: inherit; font-weight: 600; font-size: 0.95rem; color: var(--navy); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; flex: none; }
 .drawer-close:hover { background: var(--tint); }
 .drawer-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.75rem 1.5rem 2.5rem; }
 .drawer-body .intro { margin-bottom: 1.75rem; }
@@ -596,3 +596,20 @@ html:not(.panels) .drawer-body { padding: 1.25rem 0 0; }
   .swap > svg, .tabs button, .filters button, .sc-tabs button, .sc-toggle, .drawer-close, .menu-btn { transition: none; }
   .tile:active, .tabs button:active, .filters button:active, .sc-tabs button:active, .sc-toggle:active, .drawer-close:active, .menu-btn:active { transform: none; }
 }
+
+/* Fitts's law: bigger targets, and the main action within thumb reach on phones */
+.hero .btn { min-height: 52px; padding: 0.9rem 1.6rem; font-size: 1.05rem; }
+@media (min-width: 861px) {
+  nav a:not(.btn) { padding: 0.65rem 0.25rem; }
+  .actions > .link { padding: 0.65rem 0.25rem; }
+}
+.cta-bar { display: none; }
+@media (max-width: 860px) {
+  html { scroll-padding-bottom: 84px; }
+  .js .cta-bar { display: flex; align-items: center; justify-content: center; position: fixed; z-index: 9; left: 0.75rem; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); min-height: 52px; padding: 0 1rem; background: var(--blue); color: #fff; font-weight: 600; font-size: 1.05rem; text-decoration: none; border-radius: 10px; box-shadow: 0 8px 24px rgba(15, 34, 56, 0.28); transform: translateY(160%); visibility: hidden; transition: transform 0.25s ease, visibility 0s linear 0.25s; }
+  .js .cta-bar.show { transform: none; visibility: visible; transition-delay: 0s; }
+  .js .cta-bar:active { background: var(--blue-dark); }
+  html.js.lock .cta-bar, html.js.lock .cta-bar.show { visibility: hidden; transition: none; }
+}
+@media (max-width: 520px) { .form .btn { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .js .cta-bar { transition: none; } }

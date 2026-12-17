@@ -43,11 +43,9 @@
     <nav class="has-menu" aria-label="Main">
       <div class="nav-links" id="nav-links">
         <a href="#services">Services</a>
-        <a href="#industries" aria-haspopup="dialog">Industries</a>
         <a href="#sample" aria-haspopup="dialog">Sample report</a>
         <a href="#how" aria-haspopup="dialog">How it works</a>
         <a href="#about" aria-haspopup="dialog">About</a>
-        <a href="#faq" aria-haspopup="dialog">FAQ</a>
       </div>
       <a class="btn small" href="#contact">Contact</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="swap" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M3 5h12M3 9h12M3 13h12"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14"/></svg></span><span class="lbl">Menu</span></button>
@@ -520,9 +518,11 @@
 <footer>
   <div class="wrap">
     <span>&copy; 2026 auditreport.co, Omar Martin</span>
-    <span class="links"><a href="privacy.html">Privacy</a><a href="audits.html">Competitor audits for contractors</a><a href="mailto:omar@auditreport.co">omar@auditreport.co</a></span>
+    <span class="links"><a href="#faq" aria-haspopup="dialog">FAQ</a><a href="privacy.html">Privacy</a><a href="audits.html">Competitor audits for contractors</a><a href="mailto:omar@auditreport.co">omar@auditreport.co</a></span>
   </div>
 </footer>
+
+<a class="cta-bar" id="cta-bar" href="#contact">Request a free discovery call</a>
 
 <script>
   // Pulse to confirm: a short scale and ring on the control that was just used
@@ -813,6 +813,15 @@
     });
     window.addEventListener('popstate', sync);
     if (location.hash) sync();
+  })();
+  // Phone call-to-action bar: shows once the hero buttons scroll away, hides at the contact form
+  (function () {
+    var bar = document.getElementById('cta-bar'), hero = document.querySelector('.hero .actions'), contact = document.getElementById('contact');
+    if (!bar || !hero || !contact || !('IntersectionObserver' in window)) return;
+    var heroIn = true, contactIn = false;
+    var upd = function () { bar.classList.toggle('show', !heroIn && !contactIn); };
+    new IntersectionObserver(function (es) { heroIn = es[0].isIntersecting; upd(); }).observe(hero);
+    new IntersectionObserver(function (es) { contactIn = es[0].isIntersecting; upd(); }).observe(contact);
   })();
   // Header menu on phones
   (function () {
