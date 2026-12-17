@@ -768,17 +768,30 @@
     var drawerOf = function (el) { return el && root.classList.contains('panels') ? (el.matches('dialog.drawer') ? el : el.closest('dialog.drawer')) : null; };
     var hashId = function () { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
     var to = function (el, d) { if (el !== d) el.scrollIntoView(); };
-    var open = function (d) {
-      d.showModal(); root.classList.add('lock');
-      d.querySelector('.drawer-body').scrollTop = 0;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var canMorph = function () { return !!document.startViewTransition && !reduce; };
+    // Expand the same element: the tile you pressed grows into the panel, and shrinks back on close. Older browsers just slide.
+    var morph = function (from, to, fn) {
+      var done = function () { from.style.viewTransitionName = ''; to.style.viewTransitionName = ''; root.classList.remove('vt'); };
+      from.style.viewTransitionName = 'panel'; root.classList.add('vt');
+      document.startViewTransition(function () { from.style.viewTransitionName = ''; to.style.viewTransitionName = 'panel'; fn(); }).finished.then(done, done);
+    };
+    var open = function (d, src) {
+      var go = function () { d.showModal(); root.classList.add('lock'); d.querySelector('.drawer-body').scrollTop = 0; };
+      d._src = src || null;
+      if (d._src && canMorph()) morph(d._src, d, go); else go();
     };
     var closeNow = function (d) { d.skipClose = true; d.close(); };
+    var closeMorph = function (d, quiet) {
+      var go = function () { if (quiet) d.skipClose = true; d.close(); };
+      if (d._src && d._src.isConnected && canMorph()) morph(d, d._src, go); else go();
+    };
     var requestClose = function (d) {
-      if (history.state && history.state.panel) history.back(); else d.close();
+      if (history.state && history.state.panel) history.back(); else closeMorph(d, false);
     };
     function sync() {
       var el = byId(hashId()), d = drawerOf(el), cur = openOne();
-      if (cur && cur !== d) closeNow(cur);
+      if (cur && cur !== d) { if (d) closeNow(cur); else closeMorph(cur, true); }
       if (d) { if (!d.open) open(d); to(el, d); }
     }
     drawers.forEach(function (d) {
@@ -790,6 +803,7 @@
         else if (drawerOf(byId(hashId())) === d) history.replaceState(null, '', location.pathname + location.search);
       });
       d.addEventListener('click', function (e) { if (e.target === d) requestClose(d); });
+      d.addEventListener('cancel', function (e) { if (d._src && canMorph()) { e.preventDefault(); requestClose(d); } });
       d.querySelector('.drawer-close').addEventListener('click', function () { requestClose(d); });
     });
     document.addEventListener('click', function (e) {
@@ -803,7 +817,7 @@
         if (cur === d) { to(el, d); return; }
         if (cur) closeNow(cur);
         history.pushState({ panel: d.id }, '', '#' + id);
-        open(d); to(el, d);
+        open(d, a.classList.contains('tile') && !cur ? a : null); to(el, d);
       } else if (cur) {
         e.preventDefault();
         closeNow(cur);
@@ -811,6 +825,50 @@
         el.scrollIntoView();
       }
     });
+    // Rubber band: on touch screens, drag a panel right to close it. Past its open position it resists, then springs back.
+    (function () {
+      var cur, x0, y0, px, pt, v, drag, dim = 60;
+      var rubber = function (x) { return (1 - 1 / (x * 0.55 / dim + 1)) * dim; };
+      var scrollsX = function (el, stop) {
+        for (; el && el !== stop; el = el.parentElement) { if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true; }
+        return false;
+      };
+      drawers.forEach(function (d) {
+        d.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'mouse' || !e.isPrimary || scrollsX(e.target, d)) return;
+          cur = d; x0 = px = e.clientX; y0 = e.clientY; pt = e.timeStamp; v = 0; drag = false;
+        });
+        d.addEventListener('pointermove', function (e) {
+          if (cur !== d) return;
+          var dx = e.clientX - x0, dy = e.clientY - y0;
+          if (!drag) {
+            if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { cur = null; return; }
+            if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+            drag = true; try { d.setPointerCapture(e.pointerId); } catch (x) {} d.classList.add('dragging'); d.style.transition = 'none';
+          }
+          v = (e.clientX - px) / Math.max(1, e.timeStamp - pt); px = e.clientX; pt = e.timeStamp;
+          d.style.transform = 'translateX(' + (dx > 0 ? dx : -rubber(-dx)) + 'px)';
+        });
+        var end = function (e) {
+          if (cur !== d) return;
+          cur = null;
+          if (!drag) return;
+          var dx = e.clientX - x0, stop = function (ev) { ev.stopPropagation(); ev.preventDefault(); };
+          d.classList.remove('dragging'); d.style.transition = '';
+          d.addEventListener('click', stop, { capture: true, once: true });
+          setTimeout(function () { d.removeEventListener('click', stop, true); }, 60);
+          if (e.type === 'pointerup' && (dx > 90 || (dx > 30 && v > 0.5))) {
+            d._src = null; d.style.transform = ''; d.close();
+          } else {
+            if (!reduce) d.style.transition = 'transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2)';
+            d.style.transform = '';
+            setTimeout(function () { d.style.transition = ''; }, 380);
+          }
+        };
+        d.addEventListener('pointerup', end);
+        d.addEventListener('pointercancel', end);
+      });
+    })();
     window.addEventListener('popstate', sync);
     if (location.hash) sync();
   })();
