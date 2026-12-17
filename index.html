@@ -16,8 +16,10 @@
 <link rel="canonical" href="https://auditreport.co/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2238'/%3E%3Cpath d='M9 23V9h7a4.5 4.5 0 0 1 0 9H9' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="plex-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="plex-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="plex-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="plex-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=13">
 <script>document.documentElement.className += ' js' + (window.HTMLDialogElement ? ' panels' : '');</script>
 <script type="application/ld+json">
 {
@@ -272,14 +274,14 @@
         <input type="hidden" name="_subject" value="New discovery call request from auditreport.co">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
         <div class="row2">
-          <label>Name<input type="text" name="name" autocomplete="name" required></label>
-          <label>Work email<input type="email" name="email" autocomplete="email" spellcheck="false" required></label>
+          <label>Name<input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Work email<input type="email" name="email" autocomplete="email" spellcheck="false" maxlength="254" required></label>
         </div>
         <div class="row2">
-          <label>Company<input type="text" name="company" autocomplete="organization"></label>
-          <label>Industry
+          <label>Company (optional)<input type="text" name="company" autocomplete="organization" maxlength="100"></label>
+          <label>Industry (optional)
             <select name="industry">
-              <option value="" disabled selected>Choose one</option>
+              <option value="Not chosen" selected>Choose one</option>
               <option>Retail or wholesale</option>
               <option>Healthcare</option>
               <option>Manufacturing</option>
@@ -288,7 +290,7 @@
             </select>
           </label>
         </div>
-        <label>How do you track stock today, and what is the biggest problem?<textarea name="message" rows="4" required placeholder="For example: QuickBooks, counts are always off, and we keep running out of fast movers."></textarea></label>
+        <label>How do you track stock today, and what is the biggest problem?<textarea name="message" rows="4" maxlength="5000" required placeholder="For example: QuickBooks, counts are always off, and we keep running out of fast movers."></textarea></label>
         <button class="btn light" type="submit">Request a free discovery call</button>
         <div class="form-status" id="form-status" role="alert" hidden></div>
         <p class="form-note">Used only to reply to you. Never sold or added to a mailing list. <a href="privacy.html">Privacy policy</a></p>
@@ -838,10 +840,16 @@
         headers: { 'Accept': 'application/json' },
         body: new FormData(f)
       }).then(function (r) { if (!r.ok) throw r.status; location.href = 'thanks.html'; })
-        .catch(function () {
-          var body = 'Name: ' + d.name + '\nEmail: ' + d.email + '\nCompany: ' + (d.company || '') + '\nIndustry: ' + d.industry + '\n\n' + d.message;
+        .catch(function (err) {
+          var cut = d.message.length > 1500;
+          var body = 'Name: ' + d.name + '\nEmail: ' + d.email + '\nCompany: ' + (d.company || '') + '\nIndustry: ' + d.industry + '\n\n' + (cut ? d.message.slice(0, 1500) + '…' : d.message);
           var href = 'mailto:omar@auditreport.co?subject=' + encodeURIComponent('Discovery call request') + '&body=' + encodeURIComponent(body);
-          box.innerHTML = '<strong>The form service did not respond, so your message was not sent.</strong> Your details are still here. <a href="' + href + '">Send it by email instead</a>, or try again in a few minutes.';
+          var bad = err === 400 || err === 422;
+          var lead = navigator.onLine === false ? 'You look to be offline, so your message was not sent.'
+            : err === 429 ? 'Too many requests from this connection, so your message was not sent.'
+            : bad ? 'The form service could not accept this. Check that the email address is right and try again.'
+            : 'The form service did not respond, so your message was not sent.';
+          box.innerHTML = '<strong>' + lead + '</strong> Your details are still here. <a href="' + href + '">Send it by email instead</a>' + (bad ? '.' : ', or try again in a few minutes.') + (cut ? ' The email holds the first part of your message. The full text is still in the form.' : '');
           box.hidden = false;
         })
         .finally(function () { clearTimeout(t); btn.disabled = false; btn.textContent = label; });
@@ -870,6 +878,8 @@
     var open = function (d, src) {
       var go = function () { d.showModal(); root.classList.add('lock'); d.querySelector('.drawer-body').scrollTop = 0; };
       d._src = src || null;
+      var ae = document.activeElement;
+      d._opener = ae && ae !== document.body ? ae : d._src;
       if (d._src && canMorph()) morph(d._src, d, go); else go();
     };
     var closeNow = function (d) { d.skipClose = true; d.close(); };
@@ -887,7 +897,12 @@
     }
     drawers.forEach(function (d) {
       d.addEventListener('close', function () {
-        if (!openOne()) root.classList.remove('lock');
+        if (!openOne()) {
+          root.classList.remove('lock');
+          var o = d._opener; d._opener = null;
+          if (o && o.isConnected && !d.noRestore) o.focus({ preventScroll: true });
+          d.noRestore = false;
+        }
         if (d.skipClose) { d.skipClose = false; return; }
         if (openOne()) return;
         if (history.state && history.state.panel === d.id) history.back();
@@ -906,11 +921,14 @@
       if (d) {
         e.preventDefault();
         if (cur === d) { to(el, d); return; }
+        var carry = cur && cur._opener;
         if (cur) closeNow(cur);
         history.pushState({ panel: d.id }, '', '#' + id);
         open(d, a.classList.contains('tile') && !cur ? a : null); to(el, d);
+        if (carry) d._opener = carry;
       } else if (cur) {
         e.preventDefault();
+        cur.noRestore = true;
         closeNow(cur);
         history.replaceState(null, '', '#' + id);
         el.scrollIntoView();
@@ -930,7 +948,7 @@
           cur = d; x0 = px = e.clientX; y0 = e.clientY; pt = e.timeStamp; v = 0; drag = false;
         });
         d.addEventListener('pointermove', function (e) {
-          if (cur !== d) return;
+          if (cur !== d || !e.isPrimary) return;
           var dx = e.clientX - x0, dy = e.clientY - y0;
           if (!drag) {
             if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { cur = null; return; }
@@ -958,6 +976,8 @@
         };
         d.addEventListener('pointerup', end);
         d.addEventListener('pointercancel', end);
+        d.addEventListener('lostpointercapture', function (e) { end({ type: 'pointercancel', clientX: e.clientX }); });
+        window.addEventListener('blur', function () { end({ type: 'pointercancel', clientX: x0 }); });
       });
     })();
     window.addEventListener('popstate', sync);
