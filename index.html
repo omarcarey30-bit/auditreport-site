@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2238'/%3E%3Cpath d='M9 23V9h7a4.5 4.5 0 0 1 0 9H9' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="plex-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="plex-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 <script>document.documentElement.className += ' js' + (window.HTMLDialogElement ? ' panels' : '');</script>
 <script type="application/ld+json">
 {
@@ -68,9 +68,9 @@
 
       <div class="panel" role="group" aria-label="Preview of a weekly stock report">
         <div class="panel-head"><h3>Weekly stock report</h3><small>Sample, illustrative data</small></div>
-        <ul class="summary" id="hero-summary"><li><b class="s-out">1</b><span>product is already out of stock</span></li><li><b class="s-re">2</b><span>more products are at risk of running out</span></li><li><b class="s-over">$3,050</b><span>of stock value flagged for review</span></li></ul>
-        <p class="impact" id="hero-impact">Products that run out cost sales. Slow stock ties up cash. The flagged value is what the stock cost you, not cash you are guaranteed to get back.</p>
-        <ul class="mini" id="hero-mini"><li><span>Oil filter, common sedan<small>0 on hand, sells 42 a week</small></span><span class="chip out">Order 210</span></li><li><span>Engine oil 5W-30, 5 qt<small>1.4 weeks left</small></span><span class="chip reorder">Order 127</span></li><li><span>Chrome mirror covers<small>No sales in 6 months, $1,720 at cost</small></span><span class="chip over">Review</span></li></ul>
+        <ul class="summary" id="hero-summary"><!--s:hero-summary--><li><b class="s-out">1</b><span>product is already out of stock</span></li><li><b class="s-re">2</b><span>more products are at risk of running out</span></li><li><b class="s-over">$3,050</b><span>of stock value flagged for review</span></li><!--/s:hero-summary--></ul>
+        <p class="impact" id="hero-impact"><!--s:hero-impact-->Products that run out cost sales. Slow stock ties up cash. The flagged value is what the stock cost you, not cash you are guaranteed to get back.<!--/s:hero-impact--></p>
+        <ul class="mini" id="hero-mini"><!--s:hero-mini--><li><span>Oil filter, common sedan<small>0 on hand, sells 42 a week</small></span><span class="chip out">Order 210</span></li><li><span>Engine oil 5W-30, 5 qt<small>1.4 weeks left</small></span><span class="chip reorder">Order 127</span></li><li><span>Chrome mirror covers<small>No sales in 6 months, $1,720 at cost</small></span><span class="chip over">Review</span></li><!--/s:hero-mini--></ul>
         <p class="panel-link"><a class="link" href="#sample">See the full sample report</a></p>
       </div>
     </div>
@@ -187,13 +187,13 @@
             <div class="sc-vis">
               <div class="split-bar">
                 <p class="sb-title"><b>Where the $5,020 of stock sits</b></p>
-                <div class="stack" role="img" aria-label="Stock value: $3,050 too much stock, $1,592 running low, $378 well covered.">
+                <div class="stack" role="img" aria-label="Stock value: $3,050 too much or not selling, $1,592 running low, $378 covered.">
                   <i class="seg g-over" style="flex:3050 0 0"></i><i class="seg g-low" style="flex:1592 0 0"></i><i class="seg g-ok" style="flex:378 0 0"></i>
                 </div>
                 <ul class="lg">
-                  <li><i class="sw g-over"></i><span>Too much stock, 2 products</span><b>$3,050</b></li>
+                  <li><i class="sw g-over"></i><span>Too much or not selling, 2 products</span><b>$3,050</b></li>
                   <li><i class="sw g-low"></i><span>Running low, 2 products</span><b>$1,592</b></li>
-                  <li><i class="sw g-ok"></i><span>Well covered, 1 product</span><b>$378</b></li>
+                  <li><i class="sw g-ok"></i><span>Covered, 1 product</span><b>$378</b></li>
                 </ul>
                 <p class="sb-note">The flagged value is what the stock cost you, not cash you are guaranteed to get back.</p>
               </div>
@@ -378,37 +378,39 @@
           <small>Illustrative data for an auto parts store</small>
         </div>
 
+        <div class="basis" id="basis"><!--s:basis--><h4>How to read this report</h4><ul class="facts"><li><i class="k-lead"></i><span><b>Delivery takes 3 weeks</b> from placing an order to receiving it (lead time).</span></li><li><i class="k-buf"></i><span><b>2 spare weeks</b> are added in case sales jump or a delivery is late (safety stock), so each order aims to cover 5 weeks of sales.</span></li><li><i class="k-over"></i><span><b>More than 13 weeks of stock</b> counts as too much.</span></li></ul><p class="formula">Weeks left = units on hand ÷ units sold per week.</p><!--/s:basis--></div>
+
         <div class="lvl">
           <h4>1. Summary: what needs attention</h4>
         </div>
-        <ul class="summary" id="sum"><li><b class="s-out">1</b><span>product is already out of stock</span></li><li><b class="s-re">2</b><span>more products are at risk of running out</span></li><li><b class="s-over">$3,050</b><span>of stock value flagged for review</span></li></ul>
-        <p class="impact" id="sum-impact">Running out means customers buy elsewhere. The $3,050 sits in alternators and mirror covers, which are selling slowly or not at all. Selling, returning or simply not rebuying them may free some of it. The flagged value is what the stock cost you, not cash you are guaranteed to get back.</p>
+        <ul class="summary" id="sum"><!--s:sum--><li><b class="s-out">1</b><span>product is already out of stock</span></li><li><b class="s-re">2</b><span>more products are at risk of running out</span></li><li><b class="s-over">$3,050</b><span>of stock value flagged for review</span></li><!--/s:sum--></ul>
+        <p class="impact" id="sum-impact"><!--s:sum-impact-->Running out means customers buy elsewhere. The $3,050 sits in alternators and mirror covers, which are selling slowly or not at all. Selling, returning or simply not rebuying them may free some of it. The flagged value is what the stock cost you, not cash you are guaranteed to get back.<!--/s:sum-impact--></p>
+        <div id="statbar"><!--s:statbar--><div class="split-bar sb-inline"><p class="sb-title"><b>All 6 products by status</b></p><div class="stack" role="img" aria-label="Out 1, Running low 2, Covered 1, Too much 1, Not selling 1."><i class="seg g-out" style="flex:1 0 0"></i><i class="seg g-low" style="flex:2 0 0"></i><i class="seg g-ok" style="flex:1 0 0"></i><i class="seg g-over" style="flex:1 0 0"></i><i class="seg g-idle" style="flex:1 0 0"></i></div><ul class="lg"><li><i class="sw g-out"></i><span><strong>Out</strong>: none left, and it sells</span><b>1</b></li><li><i class="sw g-low"></i><span><strong>Running low</strong>: will run out before a new order arrives</span><b>2</b></li><li><i class="sw g-ok"></i><span><strong>Covered</strong>: lasts longer than a delivery takes</span><b>1</b></li><li><i class="sw g-over"></i><span><strong>Too much</strong>: more than 13 weeks of sales on hand</span><b>1</b></li><li><i class="sw g-idle"></i><span><strong>Not selling</strong>: no recent sales, so the stock is just sitting</span><b>1</b></li></ul></div><!--/s:statbar--></div>
 
         <div class="lvl">
           <h4>2. What to do, in order of priority</h4>
         </div>
-        <ol class="recs" id="recs"><li><span class="chip out">Now</span><div><b>Order oil filters now</b><p>Out of stock, and it sells 42 a week. Order 210, enough for 5 weeks of sales.</p></div></li><li><span class="chip reorder">This week</span><div><b>Order engine oil this week</b><p>1.4 weeks of stock left, but a normal order takes 3 weeks to arrive, so it may run out first. Order 127 and ask the supplier if delivery can be faster.</p></div></li><li><span class="chip reorder">This week</span><div><b>Order brake pads this week</b><p>1.7 weeks of stock left, but a normal order takes 3 weeks to arrive, so it may run out first. Order 40 and ask the supplier if delivery can be faster.</p></div></li><li><span class="chip over">Hold</span><div><b>Pause purchases of alternators</b><p>14 on hand covers 28.0 weeks of sales, with $1,330 tied up. Buy none until stock runs down.</p></div></li><li><span class="chip over">Review</span><div><b>Review mirror covers for clearance or supplier return</b><p>No sales in 6 months, and 40 on hand ties up $1,720 at cost. Ask the supplier to take them back, or sell them at a reduced price.</p></div></li><li><span class="chip ok">No action</span><div><b>No purchase needed for wiper blades</b><p>6.0 weeks of stock left, more than the 5 weeks needed. Check again next week.</p></div></li></ol>
+        <ol class="recs" id="recs"><!--s:recs--><li><span class="chip out">Out</span><div><b>Order oil filters now</b><p>Out of stock, and it sells 42 a week. Order 210, enough for 5 weeks of sales.</p></div></li><li><span class="chip reorder">Running low</span><div><b>Order engine oil this week</b><p>1.4 weeks of stock left, but a normal order takes 3 weeks to arrive, so it may run out first. Order 127 and ask the supplier if delivery can be faster.</p></div></li><li><span class="chip reorder">Running low</span><div><b>Order brake pads this week</b><p>1.7 weeks of stock left, but a normal order takes 3 weeks to arrive, so it may run out first. Order 40 and ask the supplier if delivery can be faster.</p></div></li><li><span class="chip over">Too much</span><div><b>Pause purchases of alternators</b><p>14 on hand covers 28.0 weeks of sales, with $1,330 tied up. Buy none until stock runs down.</p></div></li><li><span class="chip over">Not selling</span><div><b>Review mirror covers for clearance or supplier return</b><p>No sales in 6 months, and 40 on hand ties up $1,720 at cost. Ask the supplier to take them back, or sell them at a reduced price.</p></div></li><li><span class="chip ok">Covered</span><div><b>No purchase needed for wiper blades</b><p>6.0 weeks of stock left, more than the 5 weeks needed. Check again next week.</p></div></li><!--/s:recs--></ol>
 
-        
         <div class="lvl">
           <h4>3. Product detail</h4>
-          <p>Two columns answer different questions. Replenishment urgency says how soon to act. Suggested purchase says how many units to buy. A product can be urgent, or need no purchase at all.</p>
-          <div class="filters" role="group" aria-label="Filter products">
-            <button type="button" data-f="all" aria-pressed="true">All products</button>
-            <button type="button" data-f="buy" aria-pressed="false">Needs a purchase</button>
-            <button type="button" data-f="excess" aria-pressed="false">Too much stock</button>
+          <p>One row per product. Start with Status and What to do. Choose Detailed for the numbers behind them.</p>
+          <p>In each bar, the blue line is delivery time and the amber line is where stock becomes too much. A bar that stops before the blue line runs out before the delivery arrives.</p>
+          <div class="ctl">
+            <div class="ctl-row"><span class="ctl-l" id="vl">View</span><div class="filters views" role="group" aria-labelledby="vl"><button type="button" data-v="simple" aria-pressed="true">Simple</button><button type="button" data-v="detailed" aria-pressed="false">Detailed</button></div></div>
+            <div class="ctl-row"><span class="ctl-l" id="fl">Show</span><div class="filters" role="group" aria-labelledby="fl"><button type="button" data-f="all" aria-pressed="true">All products</button><button type="button" data-f="buy" aria-pressed="false">Needs a purchase</button><button type="button" data-f="excess" aria-pressed="false">Too much or not selling</button></div></div>
           </div>
           <p class="fstatus" id="fstatus" aria-live="polite"></p>
         </div>
         <table role="table">
           <thead>
-            <tr role="row"><th role="columnheader">Product</th><th role="columnheader" class="num">Sold per week</th><th role="columnheader" class="num">On hand (units)</th><th role="columnheader" class="num">Weeks of stock left</th><th role="columnheader" class="num">Stock value at cost</th><th role="columnheader">Replenishment urgency</th><th role="columnheader" class="num">Suggested purchase (units)</th><th role="columnheader">What to do</th></tr>
+            <tr role="row"><th role="columnheader">Product</th><th role="columnheader">Status</th><th role="columnheader" class="num d-only">Sold per week</th><th role="columnheader" class="num d-only">On hand (units)</th><th role="columnheader">Stock left</th><th role="columnheader" class="num d-only">Reorder point (units)</th><th role="columnheader" class="num d-only">Stock value at cost</th><th role="columnheader">What to do</th><th role="columnheader" class="num">Suggested order (units)</th></tr>
           </thead>
-          <tbody id="rows"><tr role="row" data-buy="true" data-st="out"><td role="cell" class="item">Oil filter, common sedan</td><td role="cell" class="num" data-label="Sold per week">42</td><td role="cell" class="num" data-label="On hand (units)">0</td><td role="cell" class="num" data-label="Weeks of stock left">0.0</td><td role="cell" class="num" data-label="Stock value at cost">$0</td><td role="cell" data-label="Replenishment urgency"><span class="chip out">Urgent: out of stock</span></td><td role="cell" class="num" data-label="Suggested purchase (units)">210</td><td role="cell" class="act" data-label="What to do">Order now</td></tr><tr role="row" data-buy="true" data-st="low"><td role="cell" class="item">Engine oil 5W-30, 5 qt</td><td role="cell" class="num" data-label="Sold per week">35</td><td role="cell" class="num" data-label="On hand (units)">48</td><td role="cell" class="num" data-label="Weeks of stock left">1.4</td><td role="cell" class="num" data-label="Stock value at cost">$1,152</td><td role="cell" data-label="Replenishment urgency"><span class="chip reorder">High: may run out before delivery</span></td><td role="cell" class="num" data-label="Suggested purchase (units)">127</td><td role="cell" class="act" data-label="What to do">Order this week</td></tr><tr role="row" data-buy="true" data-st="low"><td role="cell" class="item">Brake pads, front, compact car</td><td role="cell" class="num" data-label="Sold per week">12</td><td role="cell" class="num" data-label="On hand (units)">20</td><td role="cell" class="num" data-label="Weeks of stock left">1.7</td><td role="cell" class="num" data-label="Stock value at cost">$440</td><td role="cell" data-label="Replenishment urgency"><span class="chip reorder">High: may run out before delivery</span></td><td role="cell" class="num" data-label="Suggested purchase (units)">40</td><td role="cell" class="act" data-label="What to do">Order this week</td></tr><tr role="row" data-buy="false" data-st="ok"><td role="cell" class="item">Wiper blades, 22 in</td><td role="cell" class="num" data-label="Sold per week">9</td><td role="cell" class="num" data-label="On hand (units)">54</td><td role="cell" class="num" data-label="Weeks of stock left">6.0</td><td role="cell" class="num" data-label="Stock value at cost">$378</td><td role="cell" data-label="Replenishment urgency"><span class="chip ok">None: well covered</span></td><td role="cell" class="num" data-label="Suggested purchase (units)">0</td><td role="cell" class="act" data-label="What to do">No purchase needed</td></tr><tr role="row" data-buy="false" data-st="excess"><td role="cell" class="item">Alternator, older model</td><td role="cell" class="num" data-label="Sold per week">0.5</td><td role="cell" class="num" data-label="On hand (units)">14</td><td role="cell" class="num" data-label="Weeks of stock left">28.0</td><td role="cell" class="num" data-label="Stock value at cost">$1,330</td><td role="cell" data-label="Replenishment urgency"><span class="chip over">None: overstocked</span></td><td role="cell" class="num" data-label="Suggested purchase (units)">0</td><td role="cell" class="act" data-label="What to do">Pause purchases</td></tr><tr role="row" data-buy="false" data-st="excess"><td role="cell" class="item">Chrome mirror covers<small>No sales in 6 months</small></td><td role="cell" class="num" data-label="Sold per week">0</td><td role="cell" class="num" data-label="On hand (units)">40</td><td role="cell" class="num" data-label="Weeks of stock left">n/a (no sales)</td><td role="cell" class="num" data-label="Stock value at cost">$1,720</td><td role="cell" data-label="Replenishment urgency"><span class="chip over">None: no recent sales</span></td><td role="cell" class="num" data-label="Suggested purchase (units)">0</td><td role="cell" class="act" data-label="What to do">Review for clearance or return</td></tr></tbody>
+          <tbody id="rows"><!--s:rows--><tr role="row" data-buy="true" data-st="out"><td role="cell" class="item">Oil filter, common sedan</td><td role="cell" class="st" data-label="Status"><span class="chip out">Out</span></td><td role="cell" class="num d-only" data-label="Sold per week">42</td><td role="cell" class="num d-only" data-label="On hand (units)">0</td><td role="cell" class="rc" data-label="Stock left"><div class="runway"><span class="rw-n">0.0 weeks</span><span class="rw-track" aria-hidden="true" style="--lead:10%;--exc:43.3%"><i class="fill f-out" style="--w:0.0%"></i></span></div></td><td role="cell" class="num d-only" data-label="Reorder point (units)">210</td><td role="cell" class="num d-only" data-label="Stock value at cost">$0</td><td role="cell" class="act" data-label="What to do">Order now</td><td role="cell" class="num" data-label="Suggested order (units)">210</td></tr><tr role="row" data-buy="true" data-st="low"><td role="cell" class="item">Engine oil 5W-30, 5 qt</td><td role="cell" class="st" data-label="Status"><span class="chip reorder">Running low</span></td><td role="cell" class="num d-only" data-label="Sold per week">35</td><td role="cell" class="num d-only" data-label="On hand (units)">48</td><td role="cell" class="rc" data-label="Stock left"><div class="runway"><span class="rw-n">1.4 weeks</span><span class="rw-track" aria-hidden="true" style="--lead:10%;--exc:43.3%"><i class="fill f-low" style="--w:4.6%"></i></span></div></td><td role="cell" class="num d-only" data-label="Reorder point (units)">175</td><td role="cell" class="num d-only" data-label="Stock value at cost">$1,152</td><td role="cell" class="act" data-label="What to do">Order this week</td><td role="cell" class="num" data-label="Suggested order (units)">127</td></tr><tr role="row" data-buy="true" data-st="low"><td role="cell" class="item">Brake pads, front, compact car</td><td role="cell" class="st" data-label="Status"><span class="chip reorder">Running low</span></td><td role="cell" class="num d-only" data-label="Sold per week">12</td><td role="cell" class="num d-only" data-label="On hand (units)">20</td><td role="cell" class="rc" data-label="Stock left"><div class="runway"><span class="rw-n">1.7 weeks</span><span class="rw-track" aria-hidden="true" style="--lead:10%;--exc:43.3%"><i class="fill f-low" style="--w:5.6%"></i></span></div></td><td role="cell" class="num d-only" data-label="Reorder point (units)">60</td><td role="cell" class="num d-only" data-label="Stock value at cost">$440</td><td role="cell" class="act" data-label="What to do">Order this week</td><td role="cell" class="num" data-label="Suggested order (units)">40</td></tr><tr role="row" data-buy="false" data-st="ok"><td role="cell" class="item">Wiper blades, 22 in</td><td role="cell" class="st" data-label="Status"><span class="chip ok">Covered</span></td><td role="cell" class="num d-only" data-label="Sold per week">9</td><td role="cell" class="num d-only" data-label="On hand (units)">54</td><td role="cell" class="rc" data-label="Stock left"><div class="runway"><span class="rw-n">6.0 weeks</span><span class="rw-track" aria-hidden="true" style="--lead:10%;--exc:43.3%"><i class="fill f-ok" style="--w:20.0%"></i></span></div></td><td role="cell" class="num d-only" data-label="Reorder point (units)">45</td><td role="cell" class="num d-only" data-label="Stock value at cost">$378</td><td role="cell" class="act" data-label="What to do">No purchase needed</td><td role="cell" class="num" data-label="Suggested order (units)">0</td></tr><tr role="row" data-buy="false" data-st="excess"><td role="cell" class="item">Alternator, older model</td><td role="cell" class="st" data-label="Status"><span class="chip over">Too much</span></td><td role="cell" class="num d-only" data-label="Sold per week">0.5</td><td role="cell" class="num d-only" data-label="On hand (units)">14</td><td role="cell" class="rc" data-label="Stock left"><div class="runway"><span class="rw-n">28.0 weeks</span><span class="rw-track" aria-hidden="true" style="--lead:10%;--exc:43.3%"><i class="fill f-over" style="--w:93.3%"></i></span></div></td><td role="cell" class="num d-only" data-label="Reorder point (units)">3</td><td role="cell" class="num d-only" data-label="Stock value at cost">$1,330</td><td role="cell" class="act" data-label="What to do">Pause purchases</td><td role="cell" class="num" data-label="Suggested order (units)">0</td></tr><tr role="row" data-buy="false" data-st="excess"><td role="cell" class="item">Chrome mirror covers<small>No sales in 6 months</small></td><td role="cell" class="st" data-label="Status"><span class="chip over">Not selling</span></td><td role="cell" class="num d-only" data-label="Sold per week">0</td><td role="cell" class="num d-only" data-label="On hand (units)">40</td><td role="cell" class="rc" data-label="Stock left"><div class="runway"><span class="rw-n">No sales</span></div></td><td role="cell" class="num d-only" data-label="Reorder point (units)">0</td><td role="cell" class="num d-only" data-label="Stock value at cost">$1,720</td><td role="cell" class="act" data-label="What to do">Review for clearance or return</td><td role="cell" class="num" data-label="Suggested order (units)">0</td></tr><!--/s:rows--></tbody>
         </table>
         <div class="note">
           <p><b>All figures are illustrative.</b> Your report uses your own products, sales and lead times. Assumptions used here:</p>
-          <ul id="assume"><li>Supplier lead time is 3 weeks, plus a 2-week safety buffer, so each purchase aims to cover 5 weeks of sales.</li><li>Suggested purchase = 5 weeks of sales minus units on hand, never below zero.</li><li>No purchase orders are on the way and nothing is on backorder.</li><li>Average weekly sales stay the same.</li><li>Stock counts as too much when it covers more than 13 weeks of sales, or the product has not sold.</li><li>Values are at cost.</li></ul>
+          <ul id="assume"><!--s:assume--><li>Suggested order = 5 weeks of sales minus units on hand, never below zero.</li><li>Reorder point = weekly sales × 5 weeks (3 for delivery plus 2 spare), rounded up.</li><li>No purchase orders are on the way and nothing is on backorder.</li><li>Average weekly sales stay the same.</li><li>Values are at cost.</li><!--/s:assume--></ul>
         </div>
         
       </div>
@@ -435,7 +437,7 @@
           <h3>Example data check result</h3>
           <p class="ex-tag">Fictional example, not a real business</p>
           
-          <table class="dc" id="dc"><caption>1,250 product records. Each record is counted in one issue category only.</caption><thead><tr><th>Issue found</th><th class="num">Records</th><th class="num">Share of total</th></tr></thead><tbody><tr><td>Missing product costs</td><td class="num">85</td><td class="num">6.8%</td></tr><tr><td>Missing product categories</td><td class="num">46</td><td class="num">3.7%</td></tr><tr><td>Potential duplicate items</td><td class="num">31</td><td class="num">2.5%</td></tr><tr><td>Negative stock balances</td><td class="num">18</td><td class="num">1.4%</td></tr></tbody><tfoot><tr><th>Records needing attention</th><td class="num">180</td><td class="num">14.4%</td></tr></tfoot></table>
+          <table class="dc" id="dc"><!--s:dc--><caption>1,250 product records. Each record is counted in one issue category only.</caption><thead><tr><th>Issue found</th><th class="num">Records</th><th class="num">Share of total</th></tr></thead><tbody><tr><td>Missing product costs</td><td class="num">85</td><td class="num">6.8%</td></tr><tr><td>Missing product categories</td><td class="num">46</td><td class="num">3.7%</td></tr><tr><td>Potential duplicate items</td><td class="num">31</td><td class="num">2.5%</td></tr><tr><td>Negative stock balances</td><td class="num">18</td><td class="num">1.4%</td></tr></tbody><tfoot><tr><th>Records needing attention</th><td class="num">180</td><td class="num">14.4%</td></tr></tfoot><!--/s:dc--></table>
           
         </div>
         <div class="example-side">
@@ -554,10 +556,11 @@
     });
   });
   // Sample data: every figure in the sample report and homepage preview is computed from this.
-  // The HTML also holds a pre-rendered copy for search engines and no-JS visitors: if you edit the data, regenerate it.
+  // The HTML keeps a pre-rendered copy of each target, between s: marker comments, for search engines and no-JS visitors.
+  // If you edit the data or the builders below, regenerate that copy so the two match.
   (function () {
     var D = {
-      lead: 3, buffer: 2, excessWeeks: 13,
+      lead: 3, buffer: 2, excessWeeks: 13, scale: 30,
       products: [
         { name: 'Oil filter, common sedan', short: 'oil filters', sold: 42, onHand: 0, value: 0 },
         { name: 'Engine oil 5W-30, 5 qt', short: 'engine oil', sold: 35, onHand: 48, value: 1152 },
@@ -572,26 +575,41 @@
     var $ = function (id) { return document.getElementById(id); };
     var money = function (n) { return '$' + n.toLocaleString('en-US'); };
     var list = function (a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; };
+    var pc = function (w) { return +(w / D.scale * 100).toFixed(1) + '%'; };
+    // What to do: [action, sort order]
     var T = {
-      out: ['out', 'Urgent: out of stock', 'Order now', 'Now', 1],
-      low: ['reorder', 'High: may run out before delivery', 'Order this week', 'This week', 2],
-      soon: ['reorder', 'Medium: order soon', 'Order soon', 'Soon', 3],
-      pause: ['over', 'None: overstocked', 'Pause purchases', 'Hold', 4],
-      review: ['over', 'None: no recent sales', 'Review for clearance or return', 'Review', 5],
-      ok: ['ok', 'None: well covered', 'No purchase needed', 'No action', 6]
+      out: ['Order now', 1],
+      low: ['Order this week', 2],
+      soon: ['Order soon', 3],
+      pause: ['Pause purchases', 4],
+      review: ['Review for clearance or return', 5],
+      ok: ['No purchase needed', 6]
     };
+    // Status, one set of words everywhere: [chip colour, label, plain meaning]
+    var S = {
+      out: ['out', 'Out', 'none left, and it sells'],
+      low: ['reorder', 'Running low', 'will run out before a new order arrives'],
+      ok: ['ok', 'Covered', 'lasts longer than a delivery takes'],
+      over: ['over', 'Too much', 'more than ' + D.excessWeeks + ' weeks of sales on hand'],
+      idle: ['over', 'Not selling', 'no recent sales, so the stock is just sitting']
+    };
+    var G = { out: 'g-out', low: 'g-low', ok: 'g-ok', over: 'g-over', idle: 'g-idle' };
+    var F = { out: 'f-out', low: 'f-low', ok: 'f-ok', over: 'f-over' };
     D.products.forEach(function (p) {
       p.weeks = p.sold > 0 ? p.onHand / p.sold : null;
       p.buy = Math.max(0, Math.ceil(p.sold * cover - p.onHand));
       p.status = p.sold > 0 && p.onHand === 0 ? 'out' : (p.sold === 0 || p.weeks > D.excessWeeks) ? 'excess' : p.weeks < D.lead ? 'low' : 'ok';
       p.act = p.status === 'excess' ? (p.sold === 0 ? 'review' : 'pause') : p.status === 'ok' ? (p.buy > 0 ? 'soon' : 'ok') : p.status;
+      p.stat = p.status === 'excess' ? (p.sold === 0 ? 'idle' : 'over') : p.status;
+      p.rop = Math.ceil(p.sold * cover);
     });
     var P = D.products;
     var by = function (s) { return P.filter(function (p) { return p.status === s; }); };
     var out = by('out'), low = by('low'), exc = by('excess');
     var flagged = exc.reduce(function (t, p) { return t + p.value; }, 0);
     var wk = function (p) { return p.weeks === null ? 'n/a (no sales)' : p.weeks.toFixed(1); };
-    var plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
+    var cnt = function (k) { return P.filter(function (p) { return p.stat === k; }).length; };
+    var STAT = ['out', 'low', 'ok', 'over', 'idle'];
 
     var summary = '<li><b class="s-out">' + out.length + '</b><span>' + (out.length === 1 ? 'product is' : 'products are') + ' already out of stock</span></li>' +
       '<li><b class="s-re">' + low.length + '</b><span>more ' + (low.length === 1 ? 'product is' : 'products are') + ' at risk of running out</span></li>' +
@@ -602,55 +620,75 @@
     $('hero-impact').innerHTML = 'Products that run out cost sales. Slow stock ties up cash. ' + caution;
     $('sum-impact').innerHTML = 'Running out means customers buy elsewhere. The ' + money(flagged) + ' sits in ' + list(exc.map(function (p) { return p.short; })) + ', which are selling slowly or not at all. Selling, returning or simply not rebuying them may free some of it. ' + caution;
 
+    // How to read this report: the three numbers that drive everything else
+    $('basis').innerHTML = '<h4>How to read this report</h4>' +
+      '<ul class="facts">' +
+      '<li><i class="k-lead"></i><span><b>Delivery takes ' + D.lead + ' weeks</b> from placing an order to receiving it (lead time).</span></li>' +
+      '<li><i class="k-buf"></i><span><b>' + D.buffer + ' spare weeks</b> are added in case sales jump or a delivery is late (safety stock), so each order aims to cover ' + cover + ' weeks of sales.</span></li>' +
+      '<li><i class="k-over"></i><span><b>More than ' + D.excessWeeks + ' weeks of stock</b> counts as too much.</span></li>' +
+      '</ul>' +
+      '<p class="formula">Weeks left = units on hand ÷ units sold per week.</p>';
+
+    // Status bar: all products at a glance, and the legend defines each word
+    $('statbar').innerHTML = '<div class="split-bar sb-inline"><p class="sb-title"><b>All ' + P.length + ' products by status</b></p>' +
+      '<div class="stack" role="img" aria-label="' + STAT.map(function (k) { return S[k][1] + ' ' + cnt(k); }).join(', ') + '.">' +
+      STAT.filter(function (k) { return cnt(k) > 0; }).map(function (k) { return '<i class="seg ' + G[k] + '" style="flex:' + cnt(k) + ' 0 0"></i>'; }).join('') + '</div>' +
+      '<ul class="lg">' + STAT.map(function (k) { return '<li><i class="sw ' + G[k] + '"></i><span><strong>' + S[k][1] + '</strong>: ' + S[k][2] + '</span><b>' + cnt(k) + '</b></li>'; }).join('') + '</ul></div>';
+
     // Homepage preview rows: first out, first low, largest excess value
     var big = exc.slice().sort(function (a, b) { return b.value - a.value; })[0];
     $('hero-mini').innerHTML = [out[0], low[0], big].filter(Boolean).map(function (p) {
       var sub = p.status === 'out' ? p.onHand + ' on hand, sells ' + p.sold + ' a week' : p.status === 'low' ? wk(p) + ' weeks left' : (p.note || wk(p) + ' weeks of stock') + ', ' + money(p.value) + ' at cost';
       var chip = p.buy > 0 ? 'Order ' + p.buy : 'Review';
-      return '<li><span>' + p.name + '<small>' + sub + '</small></span><span class="chip ' + T[p.act][0] + '">' + chip + '</span></li>';
+      return '<li><span>' + p.name + '<small>' + sub + '</small></span><span class="chip ' + S[p.stat][0] + '">' + chip + '</span></li>';
     }).join('');
 
-    // Recommendations, most urgent first
-    $('recs').innerHTML = P.slice().sort(function (a, b) { return T[a.act][4] - T[b.act][4] || (a.weeks || 0) - (b.weeks || 0); }).map(function (p) {
-      var t = T[p.act], title, text;
+    // What to do, most urgent first: the chip is the status, the bold line is the action
+    $('recs').innerHTML = P.slice().sort(function (a, b) { return T[a.act][1] - T[b.act][1] || (a.weeks || 0) - (b.weeks || 0); }).map(function (p) {
+      var s = S[p.stat], title, text;
       if (p.act === 'out') { title = 'Order ' + p.short + ' now'; text = 'Out of stock, and it sells ' + p.sold + ' a week. Order ' + p.buy + ', enough for ' + cover + ' weeks of sales.'; }
       else if (p.act === 'low' || p.act === 'soon') { title = 'Order ' + p.short + (p.act === 'low' ? ' this week' : ' soon'); text = wk(p) + ' weeks of stock left, but a normal order takes ' + D.lead + ' weeks to arrive' + (p.act === 'low' ? ', so it may run out first' : '') + '. Order ' + p.buy + (p.act === 'low' ? ' and ask the supplier if delivery can be faster.' : '.'); }
       else if (p.act === 'pause') { title = 'Pause purchases of ' + p.short; text = p.onHand + ' on hand covers ' + wk(p) + ' weeks of sales, with ' + money(p.value) + ' tied up. Buy none until stock runs down.'; }
       else if (p.act === 'review') { title = 'Review ' + p.short + ' for clearance or supplier return'; text = (p.note || 'No recent sales') + ', and ' + p.onHand + ' on hand ties up ' + money(p.value) + ' at cost. Ask the supplier to take them back, or sell them at a reduced price.'; }
       else { title = 'No purchase needed for ' + p.short; text = wk(p) + ' weeks of stock left, more than the ' + cover + ' weeks needed. Check again next week.'; }
-      return '<li><span class="chip ' + t[0] + '">' + t[3] + '</span><div><b>' + title + '</b><p>' + text + '</p></div></li>';
+      return '<li><span class="chip ' + s[0] + '">' + s[1] + '</span><div><b>' + title + '</b><p>' + text + '</p></div></li>';
     }).join('');
 
-    // Product detail table
+    // Product detail: Simple shows product, status, stock left, what to do, order. Detailed adds the numbers behind them.
+    var runway = function (p) {
+      if (p.weeks === null) return '<div class="runway"><span class="rw-n">No sales</span></div>';
+      return '<div class="runway"><span class="rw-n">' + p.weeks.toFixed(1) + ' weeks</span><span class="rw-track" aria-hidden="true" style="--lead:' + pc(D.lead) + ';--exc:' + pc(D.excessWeeks) + '"><i class="fill ' + F[p.stat] + '" style="--w:' + Math.min(100, p.weeks / D.scale * 100).toFixed(1) + '%"></i></span></div>';
+    };
     $('rows').innerHTML = P.map(function (p) {
-      var t = T[p.act];
-      return '<tr role="row" data-buy="' + (p.buy > 0) + '" data-st="' + p.status + '"><td role="cell" class="item">' + p.name + (p.note ? '<small>' + p.note + '</small>' : '') + '</td>' +
-        '<td role="cell" class="num" data-label="Sold per week">' + p.sold + '</td>' +
-        '<td role="cell" class="num" data-label="On hand (units)">' + p.onHand + '</td>' +
-        '<td role="cell" class="num" data-label="Weeks of stock left">' + wk(p) + '</td>' +
-        '<td role="cell" class="num" data-label="Stock value at cost">' + money(p.value) + '</td>' +
-        '<td role="cell" data-label="Replenishment urgency"><span class="chip ' + t[0] + '">' + t[1] + '</span></td>' +
-        '<td role="cell" class="num" data-label="Suggested purchase (units)">' + p.buy + '</td>' +
-        '<td role="cell" class="act" data-label="What to do">' + t[2] + '</td></tr>';
+      return '<tr role="row" data-buy="' + (p.buy > 0) + '" data-st="' + p.status + '">' +
+        '<td role="cell" class="item">' + p.name + (p.note ? '<small>' + p.note + '</small>' : '') + '</td>' +
+        '<td role="cell" class="st" data-label="Status"><span class="chip ' + S[p.stat][0] + '">' + S[p.stat][1] + '</span></td>' +
+        '<td role="cell" class="num d-only" data-label="Sold per week">' + p.sold + '</td>' +
+        '<td role="cell" class="num d-only" data-label="On hand (units)">' + p.onHand + '</td>' +
+        '<td role="cell" class="rc" data-label="Stock left">' + runway(p) + '</td>' +
+        '<td role="cell" class="num d-only" data-label="Reorder point (units)">' + p.rop + '</td>' +
+        '<td role="cell" class="num d-only" data-label="Stock value at cost">' + money(p.value) + '</td>' +
+        '<td role="cell" class="act" data-label="What to do">' + T[p.act][0] + '</td>' +
+        '<td role="cell" class="num" data-label="Suggested order (units)">' + p.buy + '</td></tr>';
     }).join('');
     $('assume').innerHTML = [
-      'Supplier lead time is ' + D.lead + ' weeks, plus a ' + D.buffer + '-week safety buffer, so each purchase aims to cover ' + cover + ' weeks of sales.',
-      'Suggested purchase = ' + cover + ' weeks of sales minus units on hand, never below zero.',
+      'Suggested order = ' + cover + ' weeks of sales minus units on hand, never below zero.',
+      'Reorder point = weekly sales × ' + cover + ' weeks (' + D.lead + ' for delivery plus ' + D.buffer + ' spare), rounded up.',
       'No purchase orders are on the way and nothing is on backorder.',
       'Average weekly sales stay the same.',
-      'Stock counts as too much when it covers more than ' + D.excessWeeks + ' weeks of sales, or the product has not sold.',
       'Values are at cost.'
     ].map(function (x) { return '<li>' + x + '</li>'; }).join('');
 
-    // Report filters
-    var fb = document.querySelectorAll('.filters button'), fs = $('fstatus');
+    // Report controls: view (Simple or Detailed) and filter
+    var fb = document.querySelectorAll('.filters button[data-f]'), vb = document.querySelectorAll('.views button'), fs = $('fstatus'), rep = $('report');
+    var fcur = 'all', view = 'simple';
     var show = function (f) {
-      var n = 0;
+      var n = 0; fcur = f;
       document.querySelectorAll('#rows tr').forEach(function (r) {
         var ok = f === 'all' || (f === 'buy' ? r.getAttribute('data-buy') === 'true' : r.getAttribute('data-st') === f);
         r.hidden = !ok; if (ok) n++;
       });
-      fs.textContent = 'Showing ' + n + ' of ' + P.length + ' products';
+      fs.textContent = 'Showing ' + n + ' of ' + P.length + ' products. ' + (view === 'simple' ? 'Simple' : 'Detailed') + ' view.';
     };
     fb.forEach(function (b) {
       b.addEventListener('click', function () {
@@ -658,6 +696,14 @@
         show(b.getAttribute('data-f')); pulse(b);
       });
     });
+    vb.forEach(function (b) {
+      b.addEventListener('click', function () {
+        view = b.getAttribute('data-v');
+        vb.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        rep.setAttribute('data-view', view); show(fcur); pulse(b);
+      });
+    });
+    rep.setAttribute('data-view', view);
     show('all');
 
     // Example data check
