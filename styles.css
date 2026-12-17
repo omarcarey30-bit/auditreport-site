@@ -677,3 +677,17 @@ dialog.drawer.dragging { -webkit-user-select: none; user-select: none; }
   .report .chip { white-space: nowrap; }
   .report th, .report td { padding-left: 0.6rem; padding-right: 0.6rem; }
 }
+
+/* Report: worked example and plain-words terms */
+.report details.rd { margin: 0; padding: 0 1.25rem; border-top: 1px solid var(--line); border-bottom: 0; background: #fff; }
+.report details.rd summary { padding: 0.9rem 2rem 0.9rem 0; font-size: 1rem; }
+.report details.rd summary::after { top: 1.2rem; }
+.report details.rd[open] summary::after { top: 1.45rem; }
+.report details.rd > div, .report details.rd > dl { padding: 0 0 1.1rem; }
+.report details.rd p { margin: 0 0 0.6rem; max-width: none; color: var(--text); font-size: 0.98rem; }
+.calc { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.5rem; font-size: 0.98rem; color: var(--text); }
+.calc b:first-child { color: var(--navy); }
+#terms { margin: 0; display: grid; gap: 0.15rem 0; }
+#terms dt { font-weight: 600; color: var(--navy); font-size: 0.98rem; margin-top: 0.6rem; }
+#terms dd { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.report .note { border-top: 1px solid var(--line); }

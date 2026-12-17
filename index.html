@@ -408,9 +408,17 @@
           </thead>
           <tbody id="rows"><!--s:rows--><tr role="row" data-buy="true" data-st="out"><td role="cell" class="item">Oil filter, common sedan</td><td role="cell" class="st" data-label="Status"><span class="chip out">Out</span></td><td role="cell" class="num d-only" data-label="Sold per week">42</td><td role="cell" class="num d-only" data-label="On hand (units)">0</td><td role="cell" class="rc" data-label="Stock left"><div class="runway"><span class="rw-n">0.0 weeks</span><span class="rw-track" aria-hidden="true" style="--lead:10%;--exc:43.3%"><i class="fill f-out" style="--w:0.0%"></i></span></div></td><td role="cell" class="num d-only" data-label="Reorder point (units)">210</td><td role="cell" class="num d-only" data-label="Stock value at cost">$0</td><td role="cell" class="act" data-label="What to do">Order now</td><td role="cell" class="num" data-label="Suggested order (units)">210</td></tr><tr role="row" data-buy="true" data-st="low"><td role="cell" class="item">Engine oil 5W-30, 5 qt</td><td role="cell" class="st" data-label="Status"><span class="chip reorder">Running low</span></td><td role="cell" class="num d-only" data-label="Sold per week">35</td><td role="cell" class="num d-only" data-label="On hand (units)">48</td><td role="cell" class="rc" data-label="Stock left"><div class="runway"><span class="rw-n">1.4 weeks</span><span class="rw-track" aria-hidden="true" style="--lead:10%;--exc:43.3%"><i class="fill f-low" style="--w:4.6%"></i></span></div></td><td role="cell" class="num d-only" data-label="Reorder point (units)">175</td><td role="cell" class="num d-only" data-label="Stock value at cost">$1,152</td><td role="cell" class="act" data-label="What to do">Order this week</td><td role="cell" class="num" data-label="Suggested order (units)">127</td></tr><tr role="row" data-buy="true" data-st="low"><td role="cell" class="item">Brake pads, front, compact car</td><td role="cell" class="st" data-label="Status"><span class="chip reorder">Running low</span></td><td role="cell" class="num d-only" data-label="Sold per week">12</td><td role="cell" class="num d-only" data-label="On hand (units)">20</td><td role="cell" class="rc" data-label="Stock left"><div class="runway"><span class="rw-n">1.7 weeks</span><span class="rw-track" aria-hidden="true" style="--lead:10%;--exc:43.3%"><i class="fill f-low" style="--w:5.6%"></i></span></div></td><td role="cell" class="num d-only" data-label="Reorder point (units)">60</td><td role="cell" class="num d-only" data-label="Stock value at cost">$440</td><td role="cell" class="act" data-label="What to do">Order this week</td><td role="cell" class="num" data-label="Suggested order (units)">40</td></tr><tr role="row" data-buy="false" data-st="ok"><td role="cell" class="item">Wiper blades, 22 in</td><td role="cell" class="st" data-label="Status"><span class="chip ok">Covered</span></td><td role="cell" class="num d-only" data-label="Sold per week">9</td><td role="cell" class="num d-only" data-label="On hand (units)">54</td><td role="cell" class="rc" data-label="Stock left"><div class="runway"><span class="rw-n">6.0 weeks</span><span class="rw-track" aria-hidden="true" style="--lead:10%;--exc:43.3%"><i class="fill f-ok" style="--w:20.0%"></i></span></div></td><td role="cell" class="num d-only" data-label="Reorder point (units)">45</td><td role="cell" class="num d-only" data-label="Stock value at cost">$378</td><td role="cell" class="act" data-label="What to do">No purchase needed</td><td role="cell" class="num" data-label="Suggested order (units)">0</td></tr><tr role="row" data-buy="false" data-st="excess"><td role="cell" class="item">Alternator, older model</td><td role="cell" class="st" data-label="Status"><span class="chip over">Too much</span></td><td role="cell" class="num d-only" data-label="Sold per week">0.5</td><td role="cell" class="num d-only" data-label="On hand (units)">14</td><td role="cell" class="rc" data-label="Stock left"><div class="runway"><span class="rw-n">28.0 weeks</span><span class="rw-track" aria-hidden="true" style="--lead:10%;--exc:43.3%"><i class="fill f-over" style="--w:93.3%"></i></span></div></td><td role="cell" class="num d-only" data-label="Reorder point (units)">3</td><td role="cell" class="num d-only" data-label="Stock value at cost">$1,330</td><td role="cell" class="act" data-label="What to do">Pause purchases</td><td role="cell" class="num" data-label="Suggested order (units)">0</td></tr><tr role="row" data-buy="false" data-st="excess"><td role="cell" class="item">Chrome mirror covers<small>No sales in 6 months</small></td><td role="cell" class="st" data-label="Status"><span class="chip over">Not selling</span></td><td role="cell" class="num d-only" data-label="Sold per week">0</td><td role="cell" class="num d-only" data-label="On hand (units)">40</td><td role="cell" class="rc" data-label="Stock left"><div class="runway"><span class="rw-n">No sales</span></div></td><td role="cell" class="num d-only" data-label="Reorder point (units)">0</td><td role="cell" class="num d-only" data-label="Stock value at cost">$1,720</td><td role="cell" class="act" data-label="What to do">Review for clearance or return</td><td role="cell" class="num" data-label="Suggested order (units)">0</td></tr><!--/s:rows--></tbody>
         </table>
+        <details class="rd">
+          <summary>See how one number is worked out</summary>
+          <div id="worked"><!--s:worked--><p>Take <b>Engine oil 5W-30, 5 qt</b>. It sells 35 a week and 48 are on hand.</p><ol class="calc"><li><b>How long it lasts.</b> 48 on hand ÷ 35 sold a week = <b>1.4 weeks</b>.</li><li><b>Compare with delivery.</b> A new order takes 3 weeks, so it runs out about <b>1.6 weeks</b> before new stock arrives.</li><li><b>How much to order.</b> 5 weeks of sales (35 × 5 = 175) minus the 48 on hand = <b>order 127</b>.</li></ol><!--/s:worked--></div>
+        </details>
+        <details class="rd">
+          <summary>Terms in plain words</summary>
+          <dl id="terms"><!--s:terms--><dt>On hand</dt><dd>The units you have in stock right now.</dd><dt>Sold per week</dt><dd>The average number of units you sell in a week.</dd><dt>Stock left (weeks of supply, or days of cover)</dt><dd>How many weeks the stock lasts if sales stay the same: units on hand ÷ units sold per week.</dd><dt>Delivery time (lead time)</dt><dd>The weeks between placing an order and receiving it. In this example, 3.</dd><dt>Spare weeks (safety stock)</dt><dd>Extra weeks of stock kept in case sales jump or a delivery is late. In this example, 2.</dd><dt>Reorder point</dt><dd>The stock level that should trigger an order. Here it is weekly sales × 5 weeks (3 for delivery plus 2 spare).</dd><dt>Suggested order</dt><dd>How many units to buy now: the reorder point minus what you already have, never below zero.</dd><dt>Stock value at cost</dt><dd>What the units on hand cost you to buy, not what you could sell them for.</dd><dt>Out (stockout)</dt><dd>Nothing left to sell, so customers who want it buy elsewhere.</dd><!--/s:terms--></dl>
+        </details>
         <div class="note">
           <p><b>All figures are illustrative.</b> Your report uses your own products, sales and lead times. Assumptions used here:</p>
-          <ul id="assume"><!--s:assume--><li>Suggested order = 5 weeks of sales minus units on hand, never below zero.</li><li>Reorder point = weekly sales × 5 weeks (3 for delivery plus 2 spare), rounded up.</li><li>No purchase orders are on the way and nothing is on backorder.</li><li>Average weekly sales stay the same.</li><li>Values are at cost.</li><!--/s:assume--></ul>
+          <ul id="assume"><!--s:assume--><li>No purchase orders are on the way and nothing is on backorder.</li><li>Average weekly sales stay the same.</li><li>Quantities are rounded up to whole units.</li><!--/s:assume--></ul>
         </div>
         
       </div>
@@ -672,12 +680,32 @@
         '<td role="cell" class="num" data-label="Suggested order (units)">' + p.buy + '</td></tr>';
     }).join('');
     $('assume').innerHTML = [
-      'Suggested order = ' + cover + ' weeks of sales minus units on hand, never below zero.',
-      'Reorder point = weekly sales × ' + cover + ' weeks (' + D.lead + ' for delivery plus ' + D.buffer + ' spare), rounded up.',
       'No purchase orders are on the way and nothing is on backorder.',
       'Average weekly sales stay the same.',
-      'Values are at cost.'
+      'Quantities are rounded up to whole units.'
     ].map(function (x) { return '<li>' + x + '</li>'; }).join('');
+
+    // One number, step by step: the first running-low product
+    var ex = low[0];
+    $('worked').innerHTML = '<p>Take <b>' + ex.name + '</b>. It sells ' + ex.sold + ' a week and ' + ex.onHand + ' are on hand.</p>' +
+      '<ol class="calc">' +
+      '<li><b>How long it lasts.</b> ' + ex.onHand + ' on hand ÷ ' + ex.sold + ' sold a week = <b>' + wk(ex) + ' weeks</b>.</li>' +
+      '<li><b>Compare with delivery.</b> A new order takes ' + D.lead + ' weeks, so it runs out about <b>' + (D.lead - ex.weeks).toFixed(1) + ' weeks</b> before new stock arrives.</li>' +
+      '<li><b>How much to order.</b> ' + cover + ' weeks of sales (' + ex.sold + ' × ' + cover + ' = ' + ex.sold * cover + ') minus the ' + ex.onHand + ' on hand = <b>order ' + ex.buy + '</b>.</li>' +
+      '</ol>';
+
+    // Plain words first, industry term in brackets
+    $('terms').innerHTML = [
+      ['On hand', 'The units you have in stock right now.'],
+      ['Sold per week', 'The average number of units you sell in a week.'],
+      ['Stock left (weeks of supply, or days of cover)', 'How many weeks the stock lasts if sales stay the same: units on hand ÷ units sold per week.'],
+      ['Delivery time (lead time)', 'The weeks between placing an order and receiving it. In this example, ' + D.lead + '.'],
+      ['Spare weeks (safety stock)', 'Extra weeks of stock kept in case sales jump or a delivery is late. In this example, ' + D.buffer + '.'],
+      ['Reorder point', 'The stock level that should trigger an order. Here it is weekly sales × ' + cover + ' weeks (' + D.lead + ' for delivery plus ' + D.buffer + ' spare).'],
+      ['Suggested order', 'How many units to buy now: the reorder point minus what you already have, never below zero.'],
+      ['Stock value at cost', 'What the units on hand cost you to buy, not what you could sell them for.'],
+      ['Out (stockout)', 'Nothing left to sell, so customers who want it buy elsewhere.']
+    ].map(function (t) { return '<dt>' + t[0] + '</dt><dd>' + t[1] + '</dd>'; }).join('');
 
     // Report controls: view (Simple or Detailed) and filter
     var fb = document.querySelectorAll('.filters button[data-f]'), vb = document.querySelectorAll('.views button'), fs = $('fstatus'), rep = $('report');
