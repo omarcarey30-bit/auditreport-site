@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2238'/%3E%3Cpath d='M9 23V9h7a4.5 4.5 0 0 1 0 9H9' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="plex-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="plex-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 <script>document.documentElement.className += ' js' + (window.HTMLDialogElement ? ' panels' : '');</script>
 <script type="application/ld+json">
 {
@@ -39,7 +39,7 @@
 
 <header class="site">
   <div class="wrap">
-    <a class="mark" href="index.html">audit<span>report</span>.co</a>
+    <a class="mark" href="index.html" translate="no">audit<span>report</span>.co</a>
     <nav class="has-menu" aria-label="Main">
       <div class="nav-links" id="nav-links">
         <a href="#services">Services</a>
@@ -50,7 +50,7 @@
         <a href="#faq" aria-haspopup="dialog">FAQ</a>
       </div>
       <a class="btn small" href="#contact">Contact</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="swap" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M3 5h12M3 9h12M3 13h12"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14"/></svg></span><span class="lbl">Menu</span></button>
     </nav>
   </div>
 </header>
@@ -102,7 +102,7 @@
             <button type="button" role="tab" id="sc-t3" aria-controls="sc-p3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 9l-7 7 7 7M21 9l7 7-7 7M18 6l-4 20"/></svg><span>Automation</span><i class="bar" aria-hidden="true"></i></button>
             <button type="button" role="tab" id="sc-t4" aria-controls="sc-p4" aria-selected="false" tabindex="-1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V5M5 27h22"/><path d="M10 22v-6M15 22V10M20 22v-9M25 22v-4"/></svg><span>Reporting</span><i class="bar" aria-hidden="true"></i></button>
           </div>
-          <button type="button" class="sc-toggle" aria-label="Pause slideshow"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ic-pause" d="M5 3v10M11 3v10"/><path class="ic-play" d="M5 3l8 5-8 5z"/></svg><span>Pause</span></button>
+          <button type="button" class="sc-toggle" aria-label="Pause slideshow"><span class="swap" aria-hidden="true"><svg class="a" viewBox="0 0 16 16"><path d="M5 3v10M11 3v10"/></svg><svg class="b" viewBox="0 0 16 16"><path class="ic-play" d="M5 3l8 5-8 5z"/></svg></span><span>Pause</span></button>
         </div>
 
         <div class="sc-stage">
@@ -265,7 +265,7 @@
       <div>
         <h2>Let's look at your inventory</h2>
         <p>Tell me a little about your business and how you track stock today. I reply within one business day to set up a free discovery call.</p>
-        <p class="alt">Prefer email? <a href="mailto:omar@auditreport.co?subject=Free%20discovery%20call">omar@auditreport.co</a> <button class="copy" type="button" data-copy="omar@auditreport.co" aria-live="polite">Copy</button></p>
+        <p class="alt">Prefer email? <a href="mailto:omar@auditreport.co?subject=Free%20discovery%20call">omar@auditreport.co</a> <button class="copy" type="button" data-copy="omar@auditreport.co" aria-live="polite"><span class="swap" aria-hidden="true"><svg class="a" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"/></svg><svg class="b" viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></span><span class="lbl">Copy</span></button></p>
       </div>
       <form class="form" id="enquiry" action="https://formspree.io/f/mdegqvok" method="POST">
         <input type="hidden" name="_subject" value="New discovery call request from auditreport.co">
@@ -525,6 +525,17 @@
 </footer>
 
 <script>
+  // Pulse to confirm: a short scale and ring on the control that was just used
+  function pulse(el) {
+    el.classList.remove('pulse');
+    requestAnimationFrame(function () {
+      el.classList.add('pulse');
+      el.addEventListener('animationend', function f(e) {
+        if (e.animationName !== 'pulse') return;
+        el.classList.remove('pulse'); el.removeEventListener('animationend', f);
+      });
+    });
+  }
   // Industry tabs
   var tabs = Array.prototype.slice.call(document.querySelectorAll('#industries [role="tab"]'));
   function select(t) {
@@ -644,7 +655,7 @@
     fb.forEach(function (b) {
       b.addEventListener('click', function () {
         fb.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        show(b.getAttribute('data-f'));
+        show(b.getAttribute('data-f')); pulse(b);
       });
     });
     show('all');
@@ -663,7 +674,7 @@
     var box = document.getElementById('showcase-stage'); if (!box) return;
     var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
     var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-    var toggle = box.querySelector('.sc-toggle'), tLabel = toggle.querySelector('span');
+    var toggle = box.querySelector('.sc-toggle'), tLabel = toggle.querySelector('span:not(.swap)'), tIcon = toggle.querySelector('.swap');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var still = reduce || !window.matchMedia('(min-width: 861px)').matches; // phones: the card is taller than the screen, so tap-only
     var cur = 0, auto = !still, held = false, seen = false;
@@ -672,6 +683,7 @@
       box.classList.toggle('play', auto);
       box.classList.toggle('idle', held || !seen || document.hidden);
       tLabel.textContent = auto ? 'Pause' : 'Play';
+      tIcon.classList.toggle('on', !auto);
       toggle.setAttribute('aria-label', auto ? 'Pause slideshow' : 'Play slideshow');
     }
     function show(i) {
@@ -684,13 +696,13 @@
       });
     }
     tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { auto = false; show(i); paint(); });
+      t.addEventListener('click', function () { auto = false; show(i); paint(); pulse(t); });
       t.addEventListener('keydown', function (e) {
         var j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
         if (j > -1) { e.preventDefault(); auto = false; show(j); paint(); tabs[j].focus(); }
       });
     });
-    toggle.addEventListener('click', function () { auto = !auto; if (auto && cur === tabs.length - 1) show(0); paint(); });
+    toggle.addEventListener('click', function () { auto = !auto; if (auto && cur === tabs.length - 1) show(0); paint(); pulse(toggle); });
     box.addEventListener('animationend', function (e) {
       if (e.animationName !== 'scFill' || !auto) return;
       if (cur < tabs.length - 1) show(cur + 1); else auto = false; // one full cycle, then rest on the last slide
@@ -709,10 +721,14 @@
   })();
   // Copy email
   document.querySelectorAll('.copy').forEach(function (b) {
+    var lbl = b.querySelector('.lbl'), ic = b.querySelector('.swap'), label = lbl.textContent, timer;
     b.addEventListener('click', function () {
-      var t = b.getAttribute('data-copy'), label = b.textContent;
-      var done = function () { b.textContent = 'Copied ' + t; setTimeout(function () { b.textContent = label; }, 2500); };
-      if (navigator.clipboard) { navigator.clipboard.writeText(t).then(done, function () { b.textContent = t; }); } else { b.textContent = t; }
+      var t = b.getAttribute('data-copy');
+      var done = function () {
+        lbl.textContent = 'Copied ' + t; ic.classList.add('on'); pulse(b);
+        clearTimeout(timer); timer = setTimeout(function () { lbl.textContent = label; ic.classList.remove('on'); }, 2500);
+      };
+      if (navigator.clipboard) { navigator.clipboard.writeText(t).then(done, function () { lbl.textContent = t; }); } else { lbl.textContent = t; }
     });
   });
   // Contact form: send via Formspree; if it fails, fall back to email so no enquiry is lost
@@ -802,7 +818,9 @@
   (function () {
     var b = document.querySelector('.menu-btn'), nav = document.getElementById('nav-links');
     if (!b || !nav) return;
-    var set = function (on) { nav.classList.toggle('open', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.textContent = on ? 'Close' : 'Menu'; };
+    var lbl = b.querySelector('.lbl'), ic = b.querySelector('.swap');
+    var set = function (on) { nav.classList.toggle('open', on); hd.classList.toggle('menu-open', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); lbl.textContent = on ? 'Close' : 'Menu'; ic.classList.toggle('on', on); };
+    hd.addEventListener('click', function (e) { if (e.target === hd) set(false); });
     b.addEventListener('click', function () { set(!nav.classList.contains('open')); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); b.focus(); } });
@@ -810,15 +828,13 @@
   // Reveal on scroll, once
   (function () {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var sel = 'main section h2, main section .intro, .stats dl > div, .grid4 > *, .tiles > *, .contact-grid > *';
+    var sel = 'main section h2, main section .intro';
     var els = document.querySelectorAll(sel);
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
     els.forEach(function (el) {
       if (el.getBoundingClientRect().top < window.innerHeight) return;
-      var sib = el.parentNode.children, i = Array.prototype.indexOf.call(sib, el);
-      if (sib.length > 1 && /grid4|tiles|stats/.test(el.parentNode.className + ' ' + el.parentNode.parentNode.className)) el.style.transitionDelay = Math.min(i, 3) * 70 + 'ms';
       el.classList.add('rv'); io.observe(el);
     });
   })();
