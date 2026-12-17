@@ -691,3 +691,13 @@ dialog.drawer.dragging { -webkit-user-select: none; user-select: none; }
 #terms dt { font-weight: 600; color: var(--navy); font-size: 0.98rem; margin-top: 0.6rem; }
 #terms dd { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .report .note { border-top: 1px solid var(--line); }
+
+/* Data check example */
+.dc td small { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.85rem; font-weight: 400; line-height: 1.4; }
+.example-main .sb-inline { margin: 1.25rem 0 0; }
+@media (max-width: 640px) {
+  .dc th, .dc td { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .dc th:first-child, .dc td:first-child { padding-left: 1rem; }
+  .dc th:last-child, .dc td:last-child { padding-right: 1rem; }
+  .drawer-body .dc th.num, .drawer-body .dc td.num { width: 4rem; }
+}

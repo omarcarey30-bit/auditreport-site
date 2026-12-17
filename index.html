@@ -445,7 +445,8 @@
           <h3>Example data check result</h3>
           <p class="ex-tag">Fictional example, not a real business</p>
           
-          <table class="dc" id="dc"><!--s:dc--><caption>1,250 product records. Each record is counted in one issue category only.</caption><thead><tr><th>Issue found</th><th class="num">Records</th><th class="num">Share of total</th></tr></thead><tbody><tr><td>Missing product costs</td><td class="num">85</td><td class="num">6.8%</td></tr><tr><td>Missing product categories</td><td class="num">46</td><td class="num">3.7%</td></tr><tr><td>Potential duplicate items</td><td class="num">31</td><td class="num">2.5%</td></tr><tr><td>Negative stock balances</td><td class="num">18</td><td class="num">1.4%</td></tr></tbody><tfoot><tr><th>Records needing attention</th><td class="num">180</td><td class="num">14.4%</td></tr></tfoot><!--/s:dc--></table>
+          <table class="dc" id="dc"><!--s:dc--><caption>1,250 product records, one for each item in the item list. Share is out of all records. Each record is counted in one issue category only.</caption><thead><tr><th>Issue found</th><th class="num">Records</th><th class="num">Share</th></tr></thead><tbody><tr><td>Missing product costs<small>Without a cost, stock value and cash tied up cannot be worked out.</small></td><td class="num">85</td><td class="num">6.8%</td></tr><tr><td>Missing product categories<small>Products cannot be grouped, so reports cannot compare like with like.</small></td><td class="num">46</td><td class="num">3.7%</td></tr><tr><td>Potential duplicate items<small>One product listed twice splits its stock and sales, so both look wrong.</small></td><td class="num">31</td><td class="num">2.5%</td></tr><tr><td>Negative stock balances<small>The system shows less than zero, so counts or receiving records are off.</small></td><td class="num">18</td><td class="num">1.4%</td></tr></tbody><tfoot><tr><th>Records needing attention</th><td class="num">180</td><td class="num">14.4%</td></tr></tfoot><!--/s:dc--></table>
+          <div id="dc-bar"><!--s:dc-bar--><div class="split-bar sb-inline"><p class="sb-title"><b>Of the 1,250 records</b></p><div class="stack" role="img" aria-label="1,070 records have no issue, 180 need attention."><i class="seg g-ok" style="flex:1070 0 0"></i><i class="seg g-over" style="flex:180 0 0"></i></div><ul class="lg"><li><i class="sw g-ok"></i><span><strong>Clean</strong>: no issue found</span><b>1,070 (85.6%)</b></li><li><i class="sw g-over"></i><span><strong>Need attention</strong>: at least one issue above</span><b>180 (14.4%)</b></li></ul><p class="sb-note">Fewer is better. Each issue is a reason a forecast built on this data could be wrong, so the first phase fixes them.</p></div><!--/s:dc-bar--></div>
           
         </div>
         <div class="example-side">
@@ -577,7 +578,12 @@
         { name: 'Alternator, older model', short: 'alternators', sold: 0.5, onHand: 14, value: 1330 },
         { name: 'Chrome mirror covers', short: 'mirror covers', sold: 0, onHand: 40, value: 1720, note: 'No sales in 6 months' }
       ],
-      dataCheck: { records: 1250, issues: [['Missing product costs', 85], ['Missing product categories', 46], ['Potential duplicate items', 31], ['Negative stock balances', 18]] }
+      dataCheck: { records: 1250, issues: [
+        ['Missing product costs', 85, 'Without a cost, stock value and cash tied up cannot be worked out.'],
+        ['Missing product categories', 46, 'Products cannot be grouped, so reports cannot compare like with like.'],
+        ['Potential duplicate items', 31, 'One product listed twice splits its stock and sales, so both look wrong.'],
+        ['Negative stock balances', 18, 'The system shows less than zero, so counts or receiving records are off.']
+      ] }
     };
     var cover = D.lead + D.buffer;
     var $ = function (id) { return document.getElementById(id); };
@@ -734,14 +740,21 @@
     rep.setAttribute('data-view', view);
     show('all');
 
-    // Example data check
+    // Example data check: each issue says why it matters, and a bar shows how much of the data is clean
     var iss = D.dataCheck.issues, rec = D.dataCheck.records;
-    var tot = iss.reduce(function (t, i) { return t + i[1]; }, 0);
+    var tot = iss.reduce(function (t, i) { return t + i[1]; }, 0), clean = rec - tot;
     var pct = function (n) { return (n / rec * 100).toFixed(1) + '%'; };
-    $('dc').innerHTML = '<caption>' + rec.toLocaleString('en-US') + ' product records. Each record is counted in one issue category only.</caption>' +
-      '<thead><tr><th>Issue found</th><th class="num">Records</th><th class="num">Share of total</th></tr></thead><tbody>' +
-      iss.map(function (i) { return '<tr><td>' + i[0] + '</td><td class="num">' + i[1] + '</td><td class="num">' + pct(i[1]) + '</td></tr>'; }).join('') +
+    var num = function (n) { return n.toLocaleString('en-US'); };
+    $('dc').innerHTML = '<caption>' + num(rec) + ' product records, one for each item in the item list. Share is out of all records. Each record is counted in one issue category only.</caption>' +
+      '<thead><tr><th>Issue found</th><th class="num">Records</th><th class="num">Share</th></tr></thead><tbody>' +
+      iss.map(function (i) { return '<tr><td>' + i[0] + '<small>' + i[2] + '</small></td><td class="num">' + i[1] + '</td><td class="num">' + pct(i[1]) + '</td></tr>'; }).join('') +
       '</tbody><tfoot><tr><th>Records needing attention</th><td class="num">' + tot + '</td><td class="num">' + pct(tot) + '</td></tr></tfoot>';
+    $('dc-bar').innerHTML = '<div class="split-bar sb-inline"><p class="sb-title"><b>Of the ' + num(rec) + ' records</b></p>' +
+      '<div class="stack" role="img" aria-label="' + num(clean) + ' records have no issue, ' + tot + ' need attention.">' +
+      '<i class="seg g-ok" style="flex:' + clean + ' 0 0"></i><i class="seg g-over" style="flex:' + tot + ' 0 0"></i></div>' +
+      '<ul class="lg"><li><i class="sw g-ok"></i><span><strong>Clean</strong>: no issue found</span><b>' + num(clean) + ' (' + pct(clean) + ')</b></li>' +
+      '<li><i class="sw g-over"></i><span><strong>Need attention</strong>: at least one issue above</span><b>' + tot + ' (' + pct(tot) + ')</b></li></ul>' +
+      '<p class="sb-note">Fewer is better. Each issue is a reason a forecast built on this data could be wrong, so the first phase fixes them.</p></div>';
   })();
   // Showcase: slides advance when the active tab's progress bar finishes (CSS animation). Plays once through, then rests. Also stops on Pause or picking a tab, and holds on hover, focus or off-screen.
   (function () {
