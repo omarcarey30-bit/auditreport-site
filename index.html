@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2238'/%3E%3Cpath d='M9 23V9h7a4.5 4.5 0 0 1 0 9H9' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="plex-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="plex-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 <script>document.documentElement.className += ' js' + (window.HTMLDialogElement ? ' panels' : '');</script>
 <script type="application/ld+json">
 {
@@ -63,11 +63,14 @@
           <a class="btn" href="#contact">Request a free discovery call</a>
           <a class="link" href="#sample">See a sample report</a>
         </div>
-        <p class="where">Based in St. Kitts. I know island supply chains first-hand: imported stock, long shipping lead times, container planning and tight storage. Serving the Caribbean and the US.</p>
+        <div class="by">
+          <img src="omar-martin.jpg" width="56" height="56" alt="Omar Martin">
+          <p class="where">Based in St. Kitts. I know island supply chains first-hand: imported stock, long shipping lead times, container planning and tight storage. Serving the Caribbean and the US.</p>
+        </div>
       </div>
 
       <div class="panel" role="group" aria-label="Preview of a weekly stock report">
-        <div class="panel-head"><h3>Weekly stock report</h3><small>Sample, illustrative data</small></div>
+        <div class="panel-head"><p class="ph">Weekly stock report</p><small>Sample, illustrative data</small></div>
         <ul class="summary" id="hero-summary"><!--s:hero-summary--><li><b class="s-out">1</b><span>product is already out of stock</span></li><li><b class="s-re">2</b><span>more products are at risk of running out</span></li><li><b class="s-over">$3,050</b><span>of stock value flagged for review</span></li><!--/s:hero-summary--></ul>
         <p class="impact" id="hero-impact"><!--s:hero-impact-->Products that run out cost sales. Slow stock ties up cash. The flagged value is what the stock cost you, not cash you are guaranteed to get back.<!--/s:hero-impact--></p>
         <ul class="mini" id="hero-mini"><!--s:hero-mini--><li><span>Oil filter, common sedan<small>0 on hand, sells 42 a week</small></span><span class="chip out">Order 210</span></li><li><span>Engine oil 5W-30, 5 qt<small>1.4 weeks left</small></span><span class="chip reorder">Order 127</span></li><li><span>Chrome mirror covers<small>No sales in 6 months, $1,720 at cost</small></span><span class="chip over">Review</span></li><!--/s:hero-mini--></ul>
@@ -76,13 +79,13 @@
     </div>
   </div>
 
-  <div class="stats" aria-label="Experience">
+  <div class="stats" aria-label="Experience and pricing">
     <div class="wrap">
       <dl>
         <div><dt>10+ years</dt><dd>in beverage distribution: warehouse management, demand forecasting, purchasing and delivery operations</dd></div>
         <div><dt>Up to 15 hrs</dt><dd>a week of manual reporting saved by my automations</dd></div>
-        <div><dt>Monthly</dt><dd>forecasts, purchase orders and container plans I run today</dd></div>
-        <div><dt>4 weeks</dt><dd>typical first phase, at a fixed price</dd></div>
+        <div><dt>US$250</dt><dd>data check to start, credited toward the first phase within 30 days</dd></div>
+        <div><dt>4 weeks</dt><dd>typical first phase, quoted at a fixed price</dd></div>
       </dl>
     </div>
   </div>
@@ -276,6 +279,7 @@
           <label>Company<input type="text" name="company" autocomplete="organization"></label>
           <label>Industry
             <select name="industry">
+              <option value="" disabled selected>Choose one</option>
               <option>Retail or wholesale</option>
               <option>Healthcare</option>
               <option>Manufacturing</option>
